@@ -13,7 +13,7 @@
 ## Notes-zhCN: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
 ## Notes-zhTW: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
 ## Author: WarCrafted
-## Version: 0.1.3-dev
+## Version: 0.1.4-dev
 ## X-Website: https://github.com/warcrafted-server/luaguard
 ## SavedVariables: LuaGuardDB
 ## SavedVariablesPerCharacter: LuaGuardCharDB

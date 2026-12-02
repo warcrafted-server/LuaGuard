@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.1.4] - 2026-12-02
+
+### English
+
+#### Changed
+- Added the CurseForge project ID to the `.toc` so releases can be uploaded.
+
+### Español
+
+#### Cambiado
+- Añadido el ID del proyecto de CurseForge al `.toc` para poder subir las versiones.
+
 ## [0.1.3] - 2026-12-02
 
 ### English

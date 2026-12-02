@@ -14,7 +14,7 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar. Se actualiza en c
 | Licencia | «Other» → WNCL-1.0 (texto en `LICENSE`; si el formulario pide enlace: `https://github.com/warcrafted-server/luaguard/blob/master/LICENSE`) |
 | Enlace al código | `https://github.com/warcrafted-server/luaguard` |
 | Enlace de incidencias | `https://github.com/warcrafted-server/luaguard/issues` |
-| Project ID | pendiente: se ve en la ficha tras crear el proyecto; va en `## X-Curse-Project-ID` del `.toc` |
+| Project ID | `1847532` (ya en `## X-Curse-Project-ID` del `.toc`) |
 
 ## 2. Resumen (Summary, máx. 250 caracteres)
 
@@ -148,6 +148,6 @@ La primera sube como imagen principal. Al cambiar de versión, sustituye solo la
 | Nombre, resumen, descripción, categorías, licencia | redactados aquí |
 | Logo | `docs/img/logo.png` (escudo con luna) |
 | Capturas | 3 hechas (0.1.2, vacías y de desarrollo); faltan las de errores reales, copia y minimapa |
-| Project ID | pendiente (hay que crear el proyecto) |
+| Project ID | `1847532`, puesto en el `.toc` |
 | `CF_API_KEY` | pendiente (secreto de GitHub, lo crea el usuario) |
 | Remoto de GitHub y primer push | pendiente (necesita aprobación) |
