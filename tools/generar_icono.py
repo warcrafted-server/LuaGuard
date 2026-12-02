@@ -1,54 +1,68 @@
 #!/usr/bin/env python3
-"""Genera un icono provisional con las iniciales del addon, en el estilo de la interfaz (madera oscura y filete dorado).
+"""Genera el icono de LuaGuard en el estilo de la interfaz (madera oscura y filete dorado).
 
+Dibuja un escudo (guard) con una luna creciente («lua» es luna en portugués y el nombre del lenguaje).
 Crea docs/img/logo.png (400x400, para CurseForge) y Media/Icon.tga y Media/MinimapIcon.tga (64x64, para el juego).
-Es un punto de partida para poder hacer la primera subida: sustitúyelo por el icono definitivo cuando lo haya.
 Herramienta de desarrollo: necesita Pillow.
 """
 from pathlib import Path
-import re
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-NOMBRE = next(p.stem for p in sorted(ROOT.glob("*.toc")) if not p.stem.endswith("Dev"))
 S = 4  # supermuestreo sobre un lienzo lógico de 400
-FUENTES = (
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-    "C:/Windows/Fonts/georgiab.ttf",
-    "C:/Windows/Fonts/timesbd.ttf",
-    "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
-)
+ORO = (255, 209, 0, 255)
+FILETE = (158, 122, 51, 255)
+FILETE_SUAVE = (84, 64, 33, 255)
+FONDO = (26, 19, 13, 255)
+ESCUDO = (44, 33, 20, 255)
 
 
-def iniciales(nombre):
-    letras = re.findall(r"[A-Z][a-z0-9]*", nombre)
-    return "".join(parte[0] for parte in letras[:2]) or nombre[:2].upper()
+def escudo(cx, ancho, alto, arriba):
+    """Contorno de escudo: borde superior recto y punta abajo (coordenadas lógicas, ya a escala)."""
+    mitad = ancho / 2
+    hombro = arriba + alto * 0.45
+    fondo = arriba + alto
+    pasos = [i / 40 for i in range(1, 41)]
+    derecha = [(cx + mitad * (1 - t ** 2) ** 0.55, hombro + (fondo - hombro) * t ** 0.8) for t in pasos]
+    izquierda = [(cx - x + cx, y) for x, y in reversed(derecha)]
+    puntos = [(cx - mitad, arriba), (cx + mitad, arriba), (cx + mitad, hombro)] + derecha + izquierda + [(cx - mitad, hombro)]
+    return [(x * S, y * S) for x, y in puntos]
 
 
-def fuente(tamano):
-    for ruta in FUENTES:
-        if Path(ruta).is_file():
-            return ImageFont.truetype(ruta, tamano)
-    return ImageFont.load_default(tamano)
+def luna(cx, cy, radio):
+    """Luna creciente: disco dorado al que se le resta otro desplazado."""
+    lado = 400 * S
+    mascara = Image.new("L", (lado, lado), 0)
+    pintor = ImageDraw.Draw(mascara)
+    pintor.ellipse(((cx - radio) * S, (cy - radio) * S, (cx + radio) * S, (cy + radio) * S), fill=255)
+    corte = radio * 0.78
+    ox, oy = cx + radio * 0.42, cy - radio * 0.22
+    pintor.ellipse(((ox - corte) * S, (oy - corte) * S, (ox + corte) * S, (oy + corte) * S), fill=0)
+    return mascara
 
 
 def dibujar():
     lado = 400 * S
     imagen = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
     pintor = ImageDraw.Draw(imagen)
-    pintor.rounded_rectangle((0, 0, lado - 1, lado - 1), radius=70 * S, fill=(26, 19, 13, 255))
-    pintor.rounded_rectangle((14 * S, 14 * S, lado - 14 * S, lado - 14 * S), radius=58 * S, outline=(158, 122, 51, 255), width=6 * S)
-    pintor.rounded_rectangle((30 * S, 30 * S, lado - 30 * S, lado - 30 * S), radius=44 * S, outline=(84, 64, 33, 255), width=2 * S)
-    texto = iniciales(NOMBRE)
-    letra = fuente(190 * S if len(texto) == 1 else 150 * S)
-    caja = pintor.textbbox((0, 0), texto, font=letra)
-    x = (lado - (caja[2] - caja[0])) / 2 - caja[0]
-    y = (lado - (caja[3] - caja[1])) / 2 - caja[1]
+    pintor.rounded_rectangle((0, 0, lado - 1, lado - 1), radius=70 * S, fill=FONDO)
+    pintor.rounded_rectangle((14 * S, 14 * S, lado - 14 * S, lado - 14 * S), radius=58 * S, outline=FILETE, width=6 * S)
+    pintor.rounded_rectangle((30 * S, 30 * S, lado - 30 * S, lado - 30 * S), radius=44 * S, outline=FILETE_SUAVE, width=2 * S)
+
+    contorno = escudo(200, 214, 262, 68)
+    pintor.polygon(contorno, fill=ESCUDO)
+    pintor.line(contorno + contorno[:2], fill=ORO, width=7 * S, joint="curve")
+    interior = escudo(200, 178, 226, 86)
+    pintor.line(interior + interior[:2], fill=FILETE, width=2 * S, joint="curve")
+
+    mascara = luna(192, 190, 62)
     brillo = Image.new("RGBA", imagen.size, (0, 0, 0, 0))
-    ImageDraw.Draw(brillo).text((x, y), texto, font=letra, fill=(255, 209, 0, 150))
+    brillo.paste((255, 209, 0, 170), mask=mascara)
     imagen.alpha_composite(brillo.filter(ImageFilter.GaussianBlur(14 * S)))
-    pintor.text((x, y), texto, font=letra, fill=(255, 209, 0, 255))
+    dorado = Image.new("RGBA", imagen.size, (0, 0, 0, 0))
+    dorado.paste(ORO, mask=mascara)
+    imagen.alpha_composite(dorado)
     return imagen.resize((400, 400), Image.LANCZOS)
 
 
@@ -60,7 +74,7 @@ def main():
     pequeno = logo.resize((64, 64), Image.LANCZOS)
     pequeno.save(ROOT / "Media" / "Icon.tga")
     pequeno.save(ROOT / "Media" / "MinimapIcon.tga")
-    print(f"Iconos de {NOMBRE} generados con las iniciales «{iniciales(NOMBRE)}»")
+    print("Iconos de LuaGuard generados")
     return 0
 
 

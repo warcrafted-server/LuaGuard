@@ -4,6 +4,20 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.1.2] - 2026-12-02
+
+### English
+
+#### Changed
+- New icon: a shield with a crescent moon, in the style of the interface (replaces a placeholder with wrong initials).
+- `docs/CURSEFORGE.md` is now the complete project page: name, summary, full description (English and Spanish), categories, license, images, first-upload steps and how to create the `CF_API_KEY` secret.
+
+### Español
+
+#### Cambiado
+- Icono nuevo: un escudo con una luna creciente, en el estilo de la interfaz (sustituye a uno provisional con iniciales equivocadas).
+- `docs/CURSEFORGE.md` es ahora la ficha completa del proyecto: nombre, resumen, descripción general (inglés y español), categorías, licencia, imágenes, pasos de la primera subida y cómo crear el secreto `CF_API_KEY`.
+
 ## [0.1.1] - 2026-12-02
 
 ### English
