@@ -1,0 +1,3 @@
+# Globales que crean los tests además de las del addon
+LuaGuardCopyFrame
+Minimap

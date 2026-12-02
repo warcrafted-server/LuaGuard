@@ -1,0 +1,19 @@
+package-as: LuaGuard
+
+manual-changelog:
+  filename: docs/RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - docs
+  - tools
+  - tests
+  - dist
+  - plantillas
+  - .github
+  - TODO.md
+  - VERSION
+  - .gitignore
+  - .luacheckrc
+  - LuaGuardDev.toc
+  - .pkgmeta

@@ -1,0 +1,50 @@
+## Interface: 16001
+## Title: LuaGuard (dev)
+## Notes: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-enGB: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-esES: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.
+## Notes-esMX: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.
+## Notes-deDE: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-frFR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-itIT: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-ptBR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-ruRU: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-koKR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-zhCN: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes-zhTW: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Author: WarCrafted
+## Version: 0.1.0-dev
+## X-Website: https://github.com/warcrafted-server/luaguard
+## SavedVariables: LuaGuardDB
+## SavedVariablesPerCharacter: LuaGuardCharDB
+## AddonCompartmentFunc: LuaGuard_OnCompartmentClick
+## IconTexture: Interface/AddOns/LuaGuardDev/Media/Icon
+Locales/Locale.lua
+Locales/enUS.lua
+Locales/esES.lua
+Locales/deDE.lua
+Locales/frFR.lua
+Locales/itIT.lua
+Locales/ptBR.lua
+Locales/ruRU.lua
+Locales/koKR.lua
+Locales/zhCN.lua
+Locales/zhTW.lua
+Core/Compat.lua
+Core/Log.lua
+Core/Events.lua
+Core/Settings.lua
+Core/Modules.lua
+Core/State.lua
+Core/Diag.lua
+Core/Errors.lua
+Core/Init.lua
+UI/Theme.lua
+UI/Widgets.lua
+UI/Main.lua
+UI/ListDetail.lua
+UI/CopyBox.lua
+UI/ErrorsTab.lua
+UI/AboutTab.lua
+UI/SettingsPanel.lua
+UI/MinimapButton.lua

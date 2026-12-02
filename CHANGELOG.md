@@ -1,0 +1,31 @@
+# Changelog
+
+Notas de cada versión en español e inglés. Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/). Se genera con `python tools/notas_release.py --changelog` a partir de `docs/notas/`; no se edita a mano.
+
+## [Sin publicar]
+
+## [0.1.0] - 2026-12-02
+
+### English
+
+#### Added
+- Captures Lua errors, blocked/forbidden actions and (optionally) Lua warnings, with call stack and optional local variables. Repeated errors only raise a counter.
+- Errors tab with search and filters by addon, type and session, and a detail view for each error.
+- Copy box with the full report selected for Ctrl+C, for one error or the 50 most recent of the current filter.
+- Protect, delete one, delete all (with confirmation) and clean now, from the window.
+- Automatic cleanup by age and by size, plus a hard limit of stored errors; protected errors are never deleted.
+- Settings panel with sections (capture, notifications, storage, cleanup, general), tooltips, dependent options greyed out and live storage info.
+- Minimap button with the session error count, chat notices for new errors, and the `/lg list`, `clean`, `clear`, `test` and `settings` commands.
+- 12 languages.
+
+### Español
+
+#### Añadido
+- Captura errores de Lua, acciones bloqueadas o prohibidas y, si se quiere, avisos de Lua, con pila de llamadas y variables locales opcionales. Un error repetido solo sube un contador.
+- Pestaña Errores con búsqueda y filtros por addon, tipo y sesión, y el detalle de cada error.
+- Cuadro de copia con el informe completo seleccionado para Ctrl+C, de un error o de los 50 más recientes del filtro actual.
+- Proteger, borrar uno, borrar todo (con confirmación) y limpiar ahora, desde la ventana.
+- Limpieza automática por antigüedad y por tamaño, más un tope fijo de errores guardados; los protegidos nunca se borran.
+- Panel de ajustes con secciones (captura, avisos, almacenamiento, limpieza, general), ayudas, opciones dependientes atenuadas e información en vivo de lo guardado.
+- Botón del minimapa con el contador de errores de la sesión, avisos en el chat de errores nuevos y los comandos `/lg list`, `clean`, `clear`, `test` y `settings`.
+- 12 idiomas.

@@ -17,3 +17,8 @@ agentrelay.config.json
 *.log
 .DS_Store
 Thumbs.db
+
+# Kit
+dist/
+__pycache__/
+.luacheckcache

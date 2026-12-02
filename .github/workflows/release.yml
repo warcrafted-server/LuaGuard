@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Comprobar que el tag coincide con VERSION
+        run: test "$(cat VERSION)" = "${GITHUB_REF_NAME#v}"
+      - name: Generar notas
+        run: python3 tools/notas_release.py "${GITHUB_REF_NAME#v}"
+      - name: Empaquetar y publicar
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -n "{package-name}-{project-version}:{package-name}-{project-version}"
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+          GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
