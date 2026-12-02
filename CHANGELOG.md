@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.1.3] - 2026-12-02
+
+### English
+
+#### Added
+- First screenshots for the project page: Errors tab, settings and About tab.
+
+### Español
+
+#### Añadido
+- Primeras capturas para la ficha del proyecto: pestaña Errores, ajustes y «Acerca de».
+
 ## [0.1.2] - 2026-12-02
 
 ### English

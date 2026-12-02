@@ -7,3 +7,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.1.0 | pendiente | Captura de errores de Lua con ventana, copia, ajustes y limpieza automática | no | no |
 | 0.1.1 | pendiente | Herramienta para enlazar el addon (desarrollo y copia pública) en el juego | no | no |
 | 0.1.2 | pendiente | Icono nuevo (escudo con luna) y ficha completa de CurseForge | no | no |
+| 0.1.3 | pendiente | Primeras capturas para la ficha de CurseForge | no | no |

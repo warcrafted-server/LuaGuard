@@ -106,10 +106,19 @@ Exclusivo para **WoW Forever**. Escribe `/lg` para abrirlo.
 
 CurseForge acepta capturas en la pestaña **Images**. Las hace el usuario en el juego y se nombran `docs/img/luaguard-X.Y.Z-<tema>.png` (no se inventan). Recomendadas, en este orden:
 
-1. `luaguard-0.1.2-errores.png`: pestaña Errores con varios errores y un detalle abierto.
-2. `luaguard-0.1.2-copiar.png`: cuadro de copia con el informe seleccionado.
-3. `luaguard-0.1.2-ajustes.png`: panel de ajustes (limpieza automática).
-4. `luaguard-0.1.2-minimapa.png`: botón del minimapa con el contador.
+Hechas (versión 0.1.2, desde la copia de desarrollo, por eso el título dice «LuaGuardDev»):
+
+| Archivo | Muestra | Pie (inglés) |
+|---|---|---|
+| `luaguard-0.1.2-errores-vacio.png` | Pestaña Errores sin errores, con búsqueda y filtros | Errors tab: search and filter by addon, type and session |
+| `luaguard-0.1.2-ajustes.png` | Panel de ajustes (captura, avisos, limpieza) | Settings: capture, notices and automatic cleanup |
+| `luaguard-0.1.2-acerca-de.png` | Pestaña «Acerca de» con comandos | About tab with the command list |
+
+Pendientes (cuando haya errores reales), y mejor desde la copia pública para que no salga «Dev»:
+
+1. `luaguard-X.Y.Z-errores.png`: lista con varios errores y un detalle abierto. Pasaría a ser la imagen principal.
+2. `luaguard-X.Y.Z-copiar.png`: cuadro de copia con el informe seleccionado.
+3. `luaguard-X.Y.Z-minimapa.png`: botón del minimapa con el contador.
 
 La primera sube como imagen principal. Al cambiar de versión, sustituye solo las que ya no se parezcan a la interfaz. Pie de cada imagen en inglés.
 
@@ -138,7 +147,7 @@ La primera sube como imagen principal. Al cambiar de versión, sustituye solo la
 |---|---|
 | Nombre, resumen, descripción, categorías, licencia | redactados aquí |
 | Logo | `docs/img/logo.png` (escudo con luna) |
-| Capturas | pendientes (las hace el usuario) |
+| Capturas | 3 hechas (0.1.2, vacías y de desarrollo); faltan las de errores reales, copia y minimapa |
 | Project ID | pendiente (hay que crear el proyecto) |
 | `CF_API_KEY` | pendiente (secreto de GitHub, lo crea el usuario) |
 | Remoto de GitHub y primer push | pendiente (necesita aprobación) |

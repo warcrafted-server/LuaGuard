@@ -3,7 +3,7 @@
 ## Antes de publicar
 - [ ] Probar en el juego todo lo de `docs/COMPROBACIONES.md` (0.1.0) y anotarlo en `docs/PUBLICACIONES.md`.
 - [ ] Primera subida a GitHub y CurseForge (`docs/CURSEFORGE.md`): crear el proyecto, Project ID en el `.toc` y secreto `CF_API_KEY`.
-- [ ] Capturas de pantalla con el número de versión en el nombre (`docs/img/`), las cuatro de `docs/CURSEFORGE.md` §4.
+- [ ] Capturas con errores reales, cuadro de copia y minimapa (`docs/CURSEFORGE.md` §4), mejor desde la copia pública.
 - [ ] Ejecutar `luacheck .` (no hay `luacheck` en el PC de desarrollo; lo ejecuta el CI).
 
 ## Ideas
