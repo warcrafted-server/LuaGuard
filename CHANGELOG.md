@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.1.1] - 2026-12-02
+
+### English
+
+#### Added
+- `tools/enlazar.py` to try the addon in the game before publishing: a development link (`LuaGuardDev`) and an installable copy of the public version (`LuaGuard`).
+
+### Español
+
+#### Añadido
+- `tools/enlazar.py` para probar el addon en el juego antes de publicar: un enlace de desarrollo (`LuaGuardDev`) y una copia instalable de la versión pública (`LuaGuard`).
+
 ## [0.1.0] - 2026-12-02
 
 ### English

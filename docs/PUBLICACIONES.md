@@ -5,3 +5,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | Versión | Commit | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|---|
 | 0.1.0 | pendiente | Captura de errores de Lua con ventana, copia, ajustes y limpieza automática | no | no |
+| 0.1.1 | pendiente | Herramienta para enlazar el addon (desarrollo y copia pública) en el juego | no | no |
