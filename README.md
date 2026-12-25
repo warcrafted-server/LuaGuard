@@ -10,16 +10,17 @@ Descárgalo desde CurseForge, o copia la carpeta `LuaGuard` de la última versi�
 
 ## Uso
 
-- `/lg` abre y cierra la ventana (también el botón del minimapa, que muestra cuántos errores lleva la sesión).
+- Un clic en el icono de LuaGuard del minimapa abre y cierra la ventana. El icono muestra cuántos errores lleva la sesión.
+- **Enviar un error de prueba**, abajo a la izquierda mientras no hay errores, comprueba que todo funciona.
 - La pestaña **Errores** lista lo capturado, lo más reciente primero, separado en «Esta sesión» y «Sesiones anteriores». Se puede buscar por texto y filtrar por addon, tipo (error, acción bloqueada, aviso) y sesión.
 - Cada error muestra su mensaje, la pila de llamadas, las variables locales (si están activadas), cuántas veces se repitió, cuándo salió por primera y última vez y si fue en combate.
 - **Copiar** abre un cuadro con el informe completo ya seleccionado: pulsa `Ctrl+C` y cierra con `Esc`. **Copiar todo** copia los 50 más recientes del filtro actual. El informe va en inglés para poder pegarlo en el rastreador de otro addon.
 - **Proteger** marca un error para que nunca se borre solo; **Borrar** lo quita; **Borrar todo** (pide confirmar) deja solo los protegidos; **Limpiar ahora** aplica las reglas de limpieza.
 - El engranaje abre los ajustes.
 
-### Comandos
+### Comandos (opcionales)
 
-`/lg list [n]` (últimos errores en el chat), `/lg clean`, `/lg clear`, `/lg test` (lanza un error de prueba), `/lg settings`, `/lg version`, `/lg diag`, `/lg minimap`, `/lg reset`, `/lg help`.
+`/lg` (abre y cierra la ventana), `/lg list [n]` (últimos errores en el chat), `/lg clean`, `/lg clear`, `/lg test` (lanza un error de prueba), `/lg settings`, `/lg version`, `/lg diag`, `/lg minimap`, `/lg reset`, `/lg help`.
 
 ## Ajustes
 

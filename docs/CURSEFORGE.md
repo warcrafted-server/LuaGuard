@@ -39,7 +39,7 @@ Se escribe en inglés primero y el español debajo, separados por una línea. Ac
 
 **Never lose a Lua error again.** LuaGuard catches every Lua error, blocked action (taint) and warning, keeps them in your saved variables and lets you read, search and copy them in-game, with no need to hunt through chat or `/console scriptErrors`.
 
-Exclusive to **WoW Forever**. Type `/lg` to open it.
+Exclusive to **WoW Forever**. Click its minimap icon to open it.
 
 ## Features
 
@@ -73,7 +73,7 @@ Exclusive to **WoW Forever**. Type `/lg` to open it.
 
 **No pierdas nunca un error de Lua.** LuaGuard captura cada error de Lua, acción bloqueada (taint) y aviso, los guarda en tus variables guardadas y te deja leerlos, buscarlos y copiarlos en el juego, sin rebuscar en el chat ni usar `/console scriptErrors`.
 
-Exclusivo para **WoW Forever**. Escribe `/lg` para abrirlo.
+Exclusivo para **WoW Forever**. Haz clic en su icono del minimapa para abrirlo.
 
 ## Características
 

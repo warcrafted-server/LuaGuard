@@ -10,16 +10,17 @@ Get it from CurseForge, or copy the `LuaGuard` folder from the latest [release](
 
 ## Usage
 
-- `/lg` opens and closes the window (so does the minimap button, which shows how many errors this session has had).
+- Click the LuaGuard minimap icon to open and close the window. The icon shows how many errors this session has had.
+- **Send a test error**, at the bottom left while there are no errors, checks that everything works.
 - The **Errors** tab lists what was captured, newest first, split into "This session" and "Previous sessions". You can search by text and filter by addon, type (error, blocked action, warning) and session.
 - Each error shows its message, call stack, local variables (if enabled), how many times it repeated, when it first and last happened and whether it was in combat.
 - **Copy** opens a box with the full report already selected: press `Ctrl+C` and close with `Esc`. **Copy all** copies the 50 most recent of the current filter. The report is in English so it can be pasted into another addon's issue tracker.
 - **Protect** marks an error so it is never deleted automatically; **Delete** removes it; **Delete all** (asks for confirmation) keeps only protected ones; **Clean now** applies the cleanup rules.
 - The cog opens the settings.
 
-### Commands
+### Commands (optional)
 
-`/lg list [n]` (latest errors in chat), `/lg clean`, `/lg clear`, `/lg test` (throws a test error), `/lg settings`, `/lg version`, `/lg diag`, `/lg minimap`, `/lg reset`, `/lg help`.
+`/lg` (opens and closes the window), `/lg list [n]` (latest errors in chat), `/lg clean`, `/lg clear`, `/lg test` (throws a test error), `/lg settings`, `/lg version`, `/lg diag`, `/lg minimap`, `/lg reset`, `/lg help`.
 
 ## Settings
 

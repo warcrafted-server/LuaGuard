@@ -80,7 +80,7 @@ end
 local function emptyData()
     local L = NS.L
     if E:Stats().count == 0 then return { title = L.EMPTY_ERRORS_TITLE, body = L.EMPTY_ERRORS_BODY, hint = L.EMPTY_ERRORS_HINT } end
-    return { title = L.EMPTY_FILTER_TITLE, body = L.EMPTY_FILTER_BODY, hint = L.EMPTY_ERRORS_HINT }
+    return { title = L.EMPTY_FILTER_TITLE, body = L.EMPTY_FILTER_BODY }
 end
 
 local function buildModel()
@@ -105,6 +105,9 @@ function Tab:Labels()
     W.SetButtonText(self.scopeButton, filter.session and L.SCOPE_SESSION or L.SCOPE_ALL)
     W.SetButtonText(self.copyAllButton, L.BTN_COPY_ALL)
     W.SetButtonText(self.cleanButton, L.BTN_CLEAN)
+    W.SetButtonText(self.testButton, L.BTN_TEST)
+    -- Solo hace falta mientras no hay nada que leer.
+    if E:Stats().count == 0 then self.testButton:Show() else self.testButton:Hide() end
     if self.deleteAllButton.Relabel then self.deleteAllButton:Relabel() end
     self.search:SetPlaceholder(L.ERR_SEARCH)
 end
@@ -171,6 +174,11 @@ function Tab:Build(parent)
         NS.UI.CopyBox:Show(NS.L.COPY_TITLE, E:FormatMany(list))
     end)
     self.copyAllButton:SetPoint("RIGHT", self.cleanButton, "LEFT", -6, 0)
+    self.testButton = W.CreateButton(bottom, "", 230, 24, function()
+        E:Test()
+        NS.Say(NS.L.CMD_TEST)
+    end)
+    self.testButton:SetPoint("LEFT", bottom, "LEFT", 4, 0)
 
     local body = W.TryCreateFrame("Frame", nil, parent)
     body:SetPoint("TOPLEFT", toolbar, "BOTTOMLEFT", 0, -6)

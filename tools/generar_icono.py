@@ -4,6 +4,7 @@
 Dibuja un escudo (guard) con una luna creciente («lua» es luna en portugués y el nombre del lenguaje).
 Crea docs/img/logo.png (400x400, para CurseForge) y Media/Icon.tga y Media/MinimapIcon.tga (64x64, para el juego).
 Herramienta de desarrollo: necesita Pillow.
+Desde la 0.2.0 el icono es un dibujo recortado con tools/arte_iconos.py de Uniframe: ejecutar esto lo sustituiría por el antiguo.
 """
 from pathlib import Path
 

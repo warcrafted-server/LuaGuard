@@ -9,3 +9,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.1.2 | pendiente | Icono nuevo (escudo con luna) y ficha completa de CurseForge | no | no |
 | 0.1.3 | pendiente | Primeras capturas para la ficha de CurseForge | no | no |
 | 0.1.4 | pendiente | ID del proyecto de CurseForge en el `.toc` | no | no |
+| 0.2.0 | pendiente | Icono nuevo, botón para enviar un error de prueba y textos sin comandos | no | no |

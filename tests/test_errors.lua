@@ -187,6 +187,8 @@ local tab = UNS.UI.ErrorsTab
 assert(tab.list and UNS.UI.Main.selected == "errors")
 assert(tab.list.model.empty.title == "No errors captured" and #tab.list.model.sections == 0)
 assert(UNS.UI.Main.frame.statusText.text:find("0 stored", 1, true))
+-- Sin errores, el de prueba se envía con un botón, que se va en cuanto hay algo que leer.
+assert(tab.testButton.shown ~= false and not tab.list.model.empty.hint:find("/lg", 1, true))
 
 local minimapButton
 for _, frame in ipairs(ui.frames) do if frame.parent == Minimap and frame.badge then minimapButton = frame end end
@@ -198,6 +200,7 @@ UE.handler("Interface\\AddOns\\Bar\\Two.lua:2: second")
 ui.flushTimers()
 local model = tab.list.model
 assert(#model.sections == 1 and model.sections[1].title == "This session" and #model.sections[1].rows == 2)
+assert(tab.testButton.shown == false)
 local firstRow = model.sections[1].rows[2]
 assert(firstRow.subtitle == "Foo  x2" and firstRow.meta == "now" and firstRow.title == "Foo\\One.lua:1: first")
 assert(UNS.UI.Main.frame.statusText.text:find("2 stored  |  2 this session", 1, true))
