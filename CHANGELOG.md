@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-27
+
+### English
+
+#### Changed
+- In the game's addon list, all Campfire Addons are grouped together, and pointing at one shows the website address.
+
+### Español
+
+#### Cambiado
+- En la lista de addons del juego, todos los de Campfire Addons salen juntos, y al pasar el ratón por encima se ve la dirección de la web.
+
 ## [0.3.0] - 2026-12-27
 
 ### English

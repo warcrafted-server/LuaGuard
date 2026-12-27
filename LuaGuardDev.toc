@@ -1,19 +1,20 @@
 ## Interface: 16001
 ## Title: LuaGuard (dev)
-## Notes: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-enGB: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-esES: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.
-## Notes-esMX: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.
-## Notes-deDE: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-frFR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-itIT: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-ptBR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-ruRU: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-koKR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-zhCN: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
-## Notes-zhTW: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+## Notes: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-enGB: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-esES: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-esMX: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-deDE: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Besuche unsere Website:|r campfire.techmarc.es
+## Notes-frFR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visitez notre site :|r campfire.techmarc.es
+## Notes-itIT: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visita il nostro sito:|r campfire.techmarc.es
+## Notes-ptBR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visite nosso site:|r campfire.techmarc.es
+## Notes-ruRU: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Наш сайт:|r campfire.techmarc.es
+## Notes-koKR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100웹사이트:|r campfire.techmarc.es
+## Notes-zhCN: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100访问我们的网站：|r campfire.techmarc.es
+## Notes-zhTW: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100造訪我們的網站：|r campfire.techmarc.es
+## Category: Campfire Addons
 ## Author: WarCrafted
-## Version: 0.3.0-dev
+## Version: 0.3.1-dev
 ## X-Website: https://github.com/warcrafted-server/luaguard
 ## SavedVariables: LuaGuardDB
 ## SavedVariablesPerCharacter: LuaGuardCharDB
