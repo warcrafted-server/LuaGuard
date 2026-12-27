@@ -11,3 +11,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.1.4 | pendiente | ID del proyecto de CurseForge en el `.toc` | no | no |
 | 0.2.0 | pendiente | Icono nuevo, botón para enviar un error de prueba y textos sin comandos | no | no |
 | 0.2.1 | pendiente | Botón del minimapa con nombre | no | no |
+| 0.3.0 | pendiente | Página en las opciones del juego y opción del botón del minimapa ligada a Uniframe | no | no |

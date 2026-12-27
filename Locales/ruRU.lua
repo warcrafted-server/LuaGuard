@@ -20,6 +20,7 @@ NS.L._ruRU = {
     TAB_ABOUT = "О программе",
     STATUS_VERSION = "Версия %s",
     SETTINGS = "Настройки",
+    OPEN = "Открыть",
     SETTINGS_TITLE = "Настройки",
     CLOSE = "Закрыть",
     SCALE = "Масштаб окна",

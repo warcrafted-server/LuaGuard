@@ -20,6 +20,7 @@ NS.L._zhCN = {
     TAB_ABOUT = "关于",
     STATUS_VERSION = "版本 %s",
     SETTINGS = "设置",
+    OPEN = "打开",
     SETTINGS_TITLE = "设置",
     CLOSE = "关闭",
     SCALE = "窗口缩放",

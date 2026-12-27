@@ -20,6 +20,7 @@ NS.L._zhTW = {
     TAB_ABOUT = "關於",
     STATUS_VERSION = "版本 %s",
     SETTINGS = "設定",
+    OPEN = "開啟",
     SETTINGS_TITLE = "設定",
     CLOSE = "關閉",
     SCALE = "視窗縮放",

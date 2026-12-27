@@ -20,6 +20,7 @@ NS.L._frFR = {
     TAB_ABOUT = "À propos",
     STATUS_VERSION = "Version %s",
     SETTINGS = "Options",
+    OPEN = "Ouvrir",
     SETTINGS_TITLE = "Options",
     CLOSE = "Fermer",
     SCALE = "Échelle de la fenêtre",

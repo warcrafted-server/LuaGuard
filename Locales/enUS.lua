@@ -19,6 +19,7 @@ NS.L._enUS = {
     TAB_ABOUT = "About",
     STATUS_VERSION = "Version %s",
     SETTINGS = "Settings",
+    OPEN = "Open",
     SETTINGS_TITLE = "Settings",
     CLOSE = "Close",
     SCALE = "Window scale",

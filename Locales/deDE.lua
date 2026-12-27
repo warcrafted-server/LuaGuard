@@ -20,6 +20,7 @@ NS.L._deDE = {
     TAB_ABOUT = "Info",
     STATUS_VERSION = "Version %s",
     SETTINGS = "Einstellungen",
+    OPEN = "Öffnen",
     SETTINGS_TITLE = "Einstellungen",
     CLOSE = "Schließen",
     SCALE = "Fenstergröße",

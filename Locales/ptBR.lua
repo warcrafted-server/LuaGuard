@@ -20,6 +20,7 @@ NS.L._ptBR = {
     TAB_ABOUT = "Sobre",
     STATUS_VERSION = "Versão %s",
     SETTINGS = "Configurações",
+    OPEN = "Abrir",
     SETTINGS_TITLE = "Configurações",
     CLOSE = "Fechar",
     SCALE = "Escala da janela",

@@ -19,6 +19,7 @@ NS.L._esES = {
     TAB_ABOUT = "Acerca de",
     STATUS_VERSION = "Versión %s",
     SETTINGS = "Ajustes",
+    OPEN = "Abrir",
     SETTINGS_TITLE = "Ajustes",
     CLOSE = "Cerrar",
     SCALE = "Escala de la ventana",

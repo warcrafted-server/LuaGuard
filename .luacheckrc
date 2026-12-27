@@ -22,4 +22,5 @@ read_globals = {
     "PanelTemplates_SetTab", "PanelTemplates_SetNumTabs", "PanelTemplates_TabResize",
     "ButtonFrameTemplate_HideButtonBar", "ScrollUtil",
     "seterrorhandler", "geterrorhandler", "debuglocals", "date", "IsShiftKeyDown",
+    "Uniframe", "Settings", "MinimalSliderWithSteppersMixin", "CreateSettingsButtonInitializer", "CreateSettingsListSectionHeaderInitializer",
 }

@@ -20,6 +20,7 @@ NS.L._itIT = {
     TAB_ABOUT = "Informazioni",
     STATUS_VERSION = "Versione %s",
     SETTINGS = "Impostazioni",
+    OPEN = "Apri",
     SETTINGS_TITLE = "Impostazioni",
     CLOSE = "Chiudi",
     SCALE = "Scala della finestra",

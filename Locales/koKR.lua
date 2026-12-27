@@ -20,6 +20,7 @@ NS.L._koKR = {
     TAB_ABOUT = "정보",
     STATUS_VERSION = "버전 %s",
     SETTINGS = "설정",
+    OPEN = "열기",
     SETTINGS_TITLE = "설정",
     CLOSE = "닫기",
     SCALE = "창 크기",

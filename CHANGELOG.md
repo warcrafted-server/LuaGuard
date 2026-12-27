@@ -4,6 +4,24 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-27
+
+### English
+
+#### Added
+- LuaGuard is in the game options (Options > AddOns), with all its settings and a button to open the error window. You can always get there, even with the minimap button hidden.
+
+#### Fixed
+- "Show minimap button" works when Uniframe keeps the minimap icons: both options are now the same one.
+
+### Español
+
+#### Añadido
+- LuaGuard está en las opciones del juego (Opciones > AddOns), con todos sus ajustes y un botón que abre la ventana de errores. Se llega siempre, aunque el botón del minimapa esté oculto.
+
+#### Corregido
+- «Mostrar botón del minimapa» funciona cuando Uniframe guarda los iconos del minimapa: las dos opciones son ahora la misma.
+
 ## [0.2.1] - 2026-12-27
 
 ### English

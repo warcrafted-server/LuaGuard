@@ -19,6 +19,14 @@ local function method(object, name, ...)
     return false
 end
 
+local function read(definition)
+    if definition.read then return definition.read() end
+    return NS.Settings:Get(definition.key)
+end
+local function write(definition, value)
+    if definition.write then definition.write(value) else NS.Settings:Set(definition.key, value) end
+end
+
 local function formatValue(definition, value)
     if definition.percent then return string.format("%d%%", math.floor(value * 100 + 0.5)) end
     if definition.fmt then return string.format(NS.L[definition.fmt], value) end
@@ -76,8 +84,8 @@ local function makeRow(parent, definition)
     row.label:SetWordWrap(false)
     if definition.label then row.label:SetText(NS.L[definition.label]) end
     if definition.type == "toggle" then
-        row.control = W.CreateCheckButton(row.frame, "", NS.Settings:Get(definition.key), function(value)
-            NS.Settings:Set(definition.key, value)
+        row.control = W.CreateCheckButton(row.frame, "", read(definition), function(value)
+            write(definition, value)
         end)
         row.control:ClearAllPoints()
         row.control:SetPoint("LEFT", row.frame, "LEFT", 0, 0)
@@ -125,7 +133,7 @@ local function makeRow(parent, definition)
         row.text:SetWordWrap(true)
         row.label:Hide()
     end
-    setValue(row, NS.Settings:Get(definition.key))
+    setValue(row, read(definition))
     return row
 end
 
@@ -217,7 +225,7 @@ function Panel:Refresh()
             if definition.type == "button" then
                 if row.control.Relabel then row.control:Relabel() else W.SetButtonText(row.control, NS.L[definition.label]) end
             end
-            setValue(row, NS.Settings:Get(definition.key))
+            setValue(row, read(definition))
             y = y + (definition.type == "info" and INFO_ROW or ROW)
         end
         if section == "general" then
@@ -259,7 +267,65 @@ function Panel:Toggle()
     self:Open()
 end
 
-NS.UI.OpenSettings = function() Panel:Toggle() end
+-- Página en las opciones del juego (Opciones > AddOns): se llega a ella aunque el botón del minimapa esté oculto.
+local category
+local function addRow(definition)
+    local L = NS.L
+    local label, tip = L[definition.label], definition.tip and L[definition.tip]
+    local setting = Settings.RegisterProxySetting(category, "LuaGuard_" .. definition.key, type(definition.default), label, definition.default,
+        function() return read(definition) end, function(value) write(definition, value) end)
+    if definition.type == "toggle" then
+        Settings.CreateCheckbox(category, setting, tip)
+    elseif definition.type == "number" then
+        local options = Settings.CreateSliderOptions(definition.min, definition.max, definition.step or 1)
+        options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value) return formatValue(definition, value) end)
+        Settings.CreateSlider(category, setting, options, tip)
+    elseif definition.type == "choice" then
+        Settings.CreateDropdown(category, setting, function()
+            local box = Settings.CreateControlTextContainer()
+            for _, value in ipairs(definition.values) do box:Add(value, L[definition.valueLabels[value]]) end
+            return box:GetData()
+        end, tip)
+    end
+end
+
+local function buildPage()
+    local L = NS.L
+    local layout
+    category, layout = Settings.RegisterVerticalLayoutCategory("LuaGuard")
+    layout:AddInitializer(CreateSettingsButtonInitializer(L.TAB_ERRORS, L.OPEN, function() NS.UI.Toggle() end, nil, true))
+    local section
+    for _, definition in ipairs(NS.Settings:List()) do
+        if not definition.hidden and definition.default ~= nil then
+            if definition.section ~= section then
+                section = definition.section
+                layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(L["SETTINGS_SECTION_" .. string.upper(section)]))
+            end
+            addRow(definition)
+        end
+    end
+    if type(NS.ResetAll) == "function" then
+        layout:AddInitializer(CreateSettingsButtonInitializer("", L.REPOSITION, function() NS.ResetAll() end, nil, true))
+    end
+    Settings.RegisterAddOnCategory(category)
+end
+
+NS.Events:On("PLAYER_LOGIN", function()
+    if type(Settings) ~= "table" or not Settings.RegisterVerticalLayoutCategory then return end
+    local ok, err = pcall(buildPage)
+    if not ok then
+        category = nil
+        NS.Log:Error("UI:OptionsPage", err)
+    end
+end)
+
+NS.UI.OpenSettings = function()
+    if category and not inCombat() then
+        Settings.OpenToCategory(category:GetID())
+    else
+        Panel:Toggle()
+    end
+end
 NS.Settings:OnChange(function(key)
     if key == "general.language" then
         NS.SetLocale()

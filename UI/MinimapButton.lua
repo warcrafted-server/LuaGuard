@@ -6,7 +6,24 @@ local DEFAULT_ANGLE = 220
 local ICON = "Interface\\AddOns\\" .. ADDON .. "\\Media\\MinimapIcon"
 local button
 
-NS.Settings:Define({ key = "general.minimap", type = "toggle", default = true, section = "general", label = "MINIMAP", order = 2 })
+-- Mientras Uniframe guarda el botón, su opción y la de aquí son la misma. nil: no está o no lo guarda.
+local function inUniframe(show)
+    local ask = type(Uniframe) == "table" and Uniframe.MinimapButton
+    if button and type(ask) == "function" then
+        return ask(button, show)
+    end
+end
+
+-- `read` y `write` son lo que ve y elige el jugador en las opciones; al arrancar manda solo el valor guardado.
+NS.Settings:Define({ key = "general.minimap", type = "toggle", default = true, section = "general", label = "MINIMAP", order = 2,
+    read = function()
+        local shown = inUniframe()
+        if shown == nil then return NS.Settings:Get("general.minimap") end
+        return shown
+    end,
+    write = function(value)
+        if inUniframe(value) == nil then NS.Settings:Set("general.minimap", value) end
+    end })
 
 local inCombat = NS.InCombat
 

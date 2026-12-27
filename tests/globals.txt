@@ -2,3 +2,8 @@
 LuaGuardCopyFrame
 Minimap
 LuaGuardMinimapButton
+Settings
+MinimalSliderWithSteppersMixin
+CreateSettingsButtonInitializer
+CreateSettingsListSectionHeaderInitializer
+Uniframe
