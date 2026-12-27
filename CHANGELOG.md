@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.2.1] - 2026-12-27
+
+### English
+
+#### Fixed
+- The minimap button has a name, so addons that gather minimap icons can tell whose it is.
+
+### Español
+
+#### Corregido
+- El botón del minimapa tiene nombre, para que los addons que recogen los iconos sepan de quién es.
+
 ## [0.2.0] - 2026-12-25
 
 ### English

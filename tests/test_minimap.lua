@@ -10,7 +10,7 @@ for _, frame in ipairs(mock.frames) do
 end
 assert(button and button.shown)
 assert(button.point[4] < 0 and button.point[5] < 0)
-assert(button.name == nil)
+assert(button.name == "LuaGuardMinimapButton")
 local hasIcon = false
 for _, frame in ipairs(mock.frames) do
     if frame.texture == "Interface\\AddOns\\LuaGuardDev\\Media\\MinimapIcon" then hasIcon = true end

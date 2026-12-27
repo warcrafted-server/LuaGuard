@@ -107,7 +107,7 @@ local function createButton()
     if not Minimap or type(CreateFrame) ~= "function" then
         return
     end
-    button = CreateFrame("Button", nil, Minimap)
+    button = CreateFrame("Button", "LuaGuardMinimapButton", Minimap)
     button:SetSize(31, 31)
     button:SetFrameStrata("MEDIUM")
     button:SetFrameLevel(8)
