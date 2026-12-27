@@ -171,7 +171,7 @@ do
     assert(loaded.Errors:Bump("error", "ok") and list[1].count == 4)
 end
 
--- Interfaz: pestaña, filtros, detalle, copia, borrado con confirmación y botón del minimapa.
+-- Interfaz: lista, filtros, detalle, copia, borrado con confirmación y botón del minimapa.
 LuaGuardDB, LuaGuardCharDB = nil, nil
 GetLocale = function() return "enUS" end
 local ui = dofile("tests/wowmock.lua")
@@ -180,30 +180,37 @@ function time() return fakeNow end
 local UNS = ui.loadAddon("LuaGuard")
 ui.event("ADDON_LOADED", "LuaGuard")
 ui.event("PLAYER_LOGIN")
-local UE = UNS.Errors
+local UE, main = UNS.Errors, UNS.UI.Main
 UE.previous = function() end
 UNS.UI.Toggle()
-local tab = UNS.UI.ErrorsTab
-assert(tab.list and UNS.UI.Main.selected == "errors")
-assert(tab.list.model.empty.title == "No errors captured" and #tab.list.model.sections == 0)
-assert(UNS.UI.Main.frame.statusText.text:find("0 stored", 1, true))
--- Sin errores, el de prueba se envía con un botón, que se va en cuanto hay algo que leer.
-assert(tab.testButton.shown ~= false and not tab.list.model.empty.hint:find("/lg", 1, true))
+assert(main.empty.shown and main.empty.title.text == "No errors captured" and main.empty.test.shown)
+assert(not main.detail.shown and not main.list.inset.shown and main.count.text == "Errors: 0 this session, 0 stored")
+assert(main.copyAll.enabled == false and main.clear.enabled == false)
 
 local minimapButton
 for _, frame in ipairs(ui.frames) do if frame.parent == Minimap and frame.badge then minimapButton = frame end end
 assert(minimapButton and not minimapButton.badge.shown)
 
-UE.handler("Interface\\AddOns\\Foo\\One.lua:1: first")
-UE.handler("Interface\\AddOns\\Foo\\One.lua:1: first")
+UE.handler("Interface\\AddOns\\Foo\\One.lua:1: first |cffff0000red")
+UE.handler("Interface\\AddOns\\Foo\\One.lua:1: first |cffff0000red")
 UE.handler("Interface\\AddOns\\Bar\\Two.lua:2: second")
 ui.flushTimers()
-local model = tab.list.model
-assert(#model.sections == 1 and model.sections[1].title == "This session" and #model.sections[1].rows == 2)
-assert(tab.testButton.shown == false)
-local firstRow = model.sections[1].rows[2]
-assert(firstRow.subtitle == "Foo  x2" and firstRow.meta == "now" and firstRow.title == "Foo\\One.lua:1: first")
-assert(UNS.UI.Main.frame.statusText.text:find("2 stored  |  2 this session", 1, true))
+local function entries()
+    local list = {}
+    for _, item in ipairs(main.items) do if item.entry then list[#list + 1] = item.entry end end
+    return list
+end
+local function shownRow(id)
+    for _, row in ipairs(main.rows.used) do if row.id == id then return row end end
+end
+assert(main.items[1].title == "This session" and #main.items == 3 and #entries() == 2)
+assert(not main.empty.shown and main.detail.shown and main.list.inset.shown)
+local foo = UE:List({ addon = "Foo" })[1]
+local row = shownRow(foo.id)
+assert(row.title.text == "Foo" and row.count.text == "x2" and row.time.text == "now")
+assert(row.message.text == "One.lua:1: first ||cffff0000red")
+assert(row.icon.texture == "Interface\\Icons\\INV_Misc_QuestionMark")
+assert(main.count.text == "Errors: 2 this session, 2 stored" and main.copyAll.enabled and main.clear.enabled)
 assert(minimapButton.badge.shown and minimapButton.badge.text == "2")
 GameTooltip.lines = {}
 minimapButton:RunScript("OnEnter")
@@ -211,96 +218,78 @@ assert(GameTooltip.lines[3] == "Errors: 2 this session, 2 stored")
 assert(UNS.Settings:Set("notify.badge", false) and not minimapButton.badge.shown)
 assert(UNS.Settings:Set("notify.badge", true) and minimapButton.badge.shown)
 
--- Filtros de tipo, sesión, addon y búsqueda.
-tab.kindButton:RunScript("OnClick")
-assert(tab.filter.kind == "error" and tab.kindButton.text == "Errors")
-tab.kindButton:RunScript("OnClick")
-assert(tab.filter.kind == "blocked" and #tab.list.model.sections == 0 and tab.list.model.empty.title == "No errors match the filters")
-tab.kindButton:RunScript("OnClick"); tab.kindButton:RunScript("OnClick")
-assert(tab.filter.kind == nil and tab.kindButton.text == "All types")
-tab.addonButton:RunScript("OnClick")
-assert(tab.filter.addon == "Bar" and #tab.list.model.sections[1].rows == 1)
-tab.addonButton:RunScript("OnClick"); tab.addonButton:RunScript("OnClick")
-assert(tab.filter.addon == nil and tab.addonButton.text == "All addons")
-tab.scopeButton:RunScript("OnClick")
-assert(tab.filter.session == true and tab.scopeButton.text == "This session")
-tab.scopeButton:RunScript("OnClick")
-assert(tab.filter.session == nil)
-tab.search:SetText("second")
-tab.search:RunScript("OnTextChanged", true)
-assert(tab.filter.search == "second" and #tab.list.model.sections[1].rows == 1 and not tab.search.hint:IsShown() == true)
-tab.search:SetValue("")
-tab.filter.search = ""
-tab:Refresh()
-assert(#tab.list.model.sections[1].rows == 2)
+-- Al desplazarse solo se dibuja lo que se ve.
+main.list.height = 40
+main.list.scroll = 26 + 42 * 1 + 1
+main.list:RunScript("OnVerticalScroll")
+assert(#main.rows.used == 1)
+main.list.height, main.list.scroll = 400, 0
+main:Refresh()
+assert(#main.rows.used == 2)
+
+-- Filtros de addon, tipo, sesión y búsqueda.
+local byAddon, byKind, bySession = unpack(main.menus)
+local options = ui.menu(byKind)
+assert(options.chosen == "All types" and options.Errors and options.Blocked and options.Warnings)
+options.Blocked()
+assert(main.filter.kind == "blocked" and byKind.text == "Blocked" and #entries() == 0)
+assert(main.empty.shown and main.empty.title.text == "No errors match the filters" and not main.empty.test.shown)
+ui.menu(byKind)["All types"]()
+assert(main.filter.kind == nil and byKind.text == "All types" and #entries() == 2)
+ui.menu(byAddon).Bar()
+assert(main.filter.addon == "Bar" and byAddon.text == "Bar" and #entries() == 1 and ui.menu(byAddon).chosen == "Bar")
+ui.menu(byAddon)["All addons"]()
+ui.menu(bySession)["This session"]()
+assert(main.filter.session == true and bySession.text == "This session" and #entries() == 2)
+ui.menu(bySession)["All sessions"]()
+assert(main.filter.session == nil)
+main.search:SetText("second")
+main.search:RunScript("OnTextChanged", true)
+assert(main.filter.search == "second" and #entries() == 1)
+main.search:SetText("")
+main.search:RunScript("OnTextChanged", true)
+assert(#entries() == 2)
 
 -- Detalle, copia, protección y borrado de una entrada.
-local row = tab.list.model.sections[1].rows[2]
-assert(row.detail.title == "Foo" and row.detail.buttons[1].text == "Copy" and #row.detail.blocks == 3)
-row.detail.buttons[1].onClick()
+shownRow(foo.id):RunScript("OnClick")
+local detail = main.detail
+assert(main.selected == foo.id and shownRow(foo.id).chosen.shown and detail.title.text == "Foo" and detail.note.text == "")
+assert(detail.blocks[1].text.text:find("first ||cffff0000red", 1, true) and detail.blocks[2].text.text:find("Occurrences: 2", 1, true))
+assert(detail.blocks[3].text.shown and not detail.blocks[4].text.shown)
+detail.copy:RunScript("OnClick")
 local copy = UNS.UI.CopyBox
-assert(copy:IsShown() and copy.box.original == UE:Format(UE:List({ addon = "Foo" })[1]) and copy.box.focused and copy.box.highlighted)
-assert(copy.frame.title.text == "Copy error report" and copy.box.maxLetters == 0)
+assert(copy:IsShown() and copy.box.original == UE:Format(foo) and copy.box.focused and copy.box.highlighted)
+assert(copy.frame.titleValue == "Copy error report" and copy.box.maxLetters == 0)
 copy.box:SetText("changed")
 copy.box:RunScript("OnTextChanged", true)
 assert(copy.box:GetText() == copy.box.original)
 copy.box:RunScript("OnEscapePressed")
 assert(not copy:IsShown())
-row.detail.buttons[2].onClick()
-assert(UE:List({ addon = "Foo" })[1].protected)
-row = tab.list.model.sections[1].rows[2]
-assert(row.title:find("^|cffffd100%*|r ") and row.detail.buttons[2].text == "Unprotect")
-tab.copyAllButton:RunScript("OnClick")
+detail.keep:RunScript("OnClick")
+assert(foo.protected and detail.keep.text == "Unprotect" and shownRow(foo.id).title.text:find("^|A:"))
+main.copyAll:RunScript("OnClick")
 assert(copy:IsShown() and copy.box.original:find("2 of 2 errors", 1, true))
 copy:Hide()
-local barId = UE:List({ addon = "Bar" })[1].id
-tab.list.model.sections[1].rows[1].detail.buttons[3].onClick()
-assert(not UE:Get(barId) and #tab.list.model.sections[1].rows == 1)
+ui.menu(byAddon).Bar()
+detail.remove:RunScript("OnClick")
+assert(#UE:List({ addon = "Bar" }) == 0 and main.filter.addon == nil and #entries() == 1)
 
--- «Borrar todo» pide confirmación y conserva lo protegido; «Limpiar ahora» informa.
+-- Las sesiones anteriores van detrás, en su propio apartado.
+foo.lastSession = 0
 UE.handler("Interface\\AddOns\\Baz\\Three.lua:3: third")
-local messages = #DEFAULT_CHAT_FRAME.messages
-tab.deleteAllButton:RunScript("OnClick")
-assert(tab.deleteAllButton.text == "Sure?" and #UE:All() == 2)
-tab.deleteAllButton:RunScript("OnClick")
-assert(#UE:All() == 1 and DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("Deleted 1 errors (1 protected kept).", 1, true))
-tab.cleanButton:RunScript("OnClick")
-assert(DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("Cleaned 0 errors.", 1, true))
+ui.flushTimers()
+assert(main.items[1].title == "This session" and main.items[3].title == "Previous sessions")
+UE:Record("blocked", "Action blocked: AddOn 'Qux' tried", "", nil, "Qux")
+main:Select(UE:List({ addon = "Qux" })[1].id)
+assert(detail.note.text == "Blocked action" and not detail.blocks[3].text.shown)
 
--- Ajustes: secciones, dependencias, paso con Mayús, ayudas, botones y estado.
-UNS.UI.OpenSettings()
-local panel = UNS.UI.SettingsPanel
-for _, key in ipairs({ "capture.enabled", "capture.locals", "notify.chat", "store.maxEntries", "clean.days", "clean.maxKB", "clean.now", "clean.all", "clean.info" }) do
-    assert(panel.rows[key], key)
-end
-assert(panel.sections.clean and panel.sections.capture and panel.sections.general)
-assert(panel.rows["clean.days"].value.text == "14 days" and panel.rows["clean.maxKB"].value.text == "1000 KB")
-assert(panel.rows["clean.info"].text.text:find("Stored: 1 errors, about", 1, true) and panel.rows["clean.info"].text.text:find("Nothing has been cleaned yet.", 1, true))
-assert(panel.rows["clean.days"].plus.enabled == true)
-UNS.Settings:Set("clean.enabled", false)
-assert(panel.rows["clean.days"].plus.enabled == false and panel.rows["clean.byAge"].control.enabled == false)
-UNS.Settings:Set("clean.enabled", true)
-assert(panel.rows["clean.days"].plus.enabled == true)
-panel.rows["clean.days"].plus:RunScript("OnClick")
-assert(UNS.Settings:Get("clean.days") == 15)
-ui.shiftDown = true
-panel.rows["clean.days"].plus:RunScript("OnClick")
-assert(UNS.Settings:Get("clean.days") == 25)
-panel.rows["clean.days"].minus:RunScript("OnClick")
-assert(UNS.Settings:Get("clean.days") == 15)
-ui.shiftDown = false
-for _ = 1, 400 do panel.rows["clean.days"].plus:RunScript("OnClick") end
-assert(UNS.Settings:Get("clean.days") == 365)
-GameTooltip.lines = {}
-panel.rows["capture.locals"].frame:RunScript("OnEnter")
-assert(GameTooltip.title == "Save local variables" and GameTooltip.lines[1]:find("local variables", 1, true))
-panel.rows["clean.now"].control:RunScript("OnClick")
-assert(DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("Cleaned", 1, true))
-panel.rows["clean.all"].control:RunScript("OnClick")
-assert(#UE:All() == 1)
-panel.rows["clean.all"].control:RunScript("OnClick")
-assert(#UE:All() == 1 and UE:All()[1].protected)
-panel:Close()
+-- «Borrar todo» pide confirmación y conserva lo protegido; «Limpiar ahora», en las opciones, informa.
+main.clear:RunScript("OnClick")
+assert(main.clear.text == "Sure?" and #UE:All() == 3)
+main.clear:RunScript("OnClick")
+assert(#UE:All() == 1 and DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("Deleted 2 errors (1 protected kept).", 1, true))
+ui.options.buttons["Clean now"]()
+assert(DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("Cleaned 0 errors.", 1, true))
 
 -- Órdenes de chat.
 local function say(command)
@@ -308,7 +297,7 @@ local function say(command)
     SlashCmdList.LUAGUARD(command)
     return table.concat(DEFAULT_CHAT_FRAME.messages, "\n", start + 1)
 end
-assert(say("list"):find("Last 1 of 1 stored errors:", 1, true) and say("list"):find("#%d+ %[Foo%] Foo\\One.lua:1: first x2"))
+assert(say("list"):find("Last 1 of 1 stored errors:", 1, true) and say("list"):find("#%d+ %[Foo%] Foo\\One.lua:1: first .*x2"))
 assert(say("list 99"):find("Last 1 of 1", 1, true) and say("list x"):find("Last 1 of 1", 1, true))
 assert(say("clean"):find("Cleaned 0 errors.", 1, true))
 assert(say("clear"):find("Deleted 0 errors (1 protected kept).", 1, true))
@@ -323,8 +312,7 @@ assert(not ok)
 UE.handler(failure)
 assert(UE:All()[1].msg:find("LuaGuard test error", 1, true) and UE:All()[1].addon == "Probe")
 SlashCmdList.LUAGUARD("settings")
-assert(panel.frame:IsShown())
-panel:Close()
+assert(ui.options.opened == "LuaGuard")
 
 -- Nada de lo anterior ha dejado errores propios en el registro.
 for _, entry in ipairs(LuaGuardDB.log) do assert(entry.lvl ~= "error", entry.msg) end

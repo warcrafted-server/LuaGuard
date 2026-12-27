@@ -51,7 +51,7 @@ local function command(input)
         say(string.format(L.CMD_CLEARED, removed, kept))
     elseif action == "test" then NS.Errors:Test(); say(L.CMD_TEST)
     elseif action == "settings" then
-        if type(NS.UI.OpenSettings) == "function" then NS.UI.OpenSettings() end
+        NS.UI.OpenSettings()
     elseif action == "diag" then NS.Diag:Run(); say(L.DIAG_SAVED)
     elseif action == "minimap" then
         local visible = not NS.Settings:Get("general.minimap")
@@ -62,7 +62,7 @@ local function command(input)
         say(L.MINIMAP_RESET)
     elseif action == "help" then help()
     elseif action == nil then
-        if type(NS.UI.Toggle) == "function" then NS.UI.Toggle() else help() end
+        NS.UI.Toggle()
     else help() end
 end
 SLASH_LUAGUARD1, SLASH_LUAGUARD2 = NS.Slashes[1], NS.Slashes[2]
@@ -70,12 +70,7 @@ SlashCmdList = SlashCmdList or {}
 SlashCmdList.LUAGUARD = NS.Log:Wrap("Commands", command)
 
 LuaGuard_OnCompartmentClick = function()
-    if NS.InCombat() then return end
-    if type(NS.UI) == "table" and type(NS.UI.Toggle) == "function" then
-        NS.UI.Toggle()
-    else
-        help()
-    end
+    NS.UI.Toggle()
 end
 
 local function metadata(key)

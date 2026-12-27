@@ -2,6 +2,17 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.4.0
+
+- [ ] Clic en el icono del minimapa: ventana vacía con el escudo y «Enviar un error de prueba»; al pulsarlo, sale en la lista.
+- [ ] Icono del addon, hora y contador en cada fila; al elegir una, el error entero a la derecha.
+- [ ] Los tres desplegables y el buscador filtran la lista.
+- [ ] «Copiar» deja el informe seleccionado y Ctrl+C lo copia; «Copiar todo» también.
+- [ ] «Proteger» pone la estrella; «Borrar» quita uno; «Borrar todo» pide confirmarlo.
+- [ ] «Ajustes» abre las opciones del juego; ahí, «Lo que viene» enseña la versión y las dos direcciones, y «Abrir» cierra las opciones y enseña la ventana.
+- [ ] Al apagar «Limpiar errores antiguos automáticamente», lo que depende de ella se apaga.
+- [ ] La ventana se abre en combate y «Ajustes» avisa de que no se puede.
+
 ## 0.1.0
 
 Pendiente de comprobar.

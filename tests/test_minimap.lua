@@ -21,7 +21,7 @@ assert(LuaGuardDB.minimap.angle == 220)
 button:RunScript("OnClick", "LeftButton")
 assert(NS.UI.Main:IsShown())
 button:RunScript("OnClick", "RightButton")
-assert(NS.UI.SettingsPanel.frame:IsShown())
+assert(mock.options.opened == "LuaGuard")
 local toggled, opened = 0, 0
 NS.UI.Toggle = function() toggled = toggled + 1 end
 NS.UI.OpenSettings = function() opened = opened + 1 end
@@ -30,7 +30,7 @@ button:RunScript("OnClick", "RightButton")
 assert(toggled == 1 and opened == 1)
 
 button:RunScript("OnEnter")
-assert(GameTooltip.shown and GameTooltip.lines[1] == "LuaGuardDev")
+assert(GameTooltip.shown and GameTooltip.lines[1] == "LuaGuard")
 assert(#GameTooltip.lines == 5 and GameTooltip.lines[2] == "Version 0.1.0")
 
 button:RunScript("OnDragStart")
@@ -48,14 +48,12 @@ assert(NS.Settings:Get("general.minimap") == true and button.shown)
 LuaGuard_OnCompartmentClick()
 assert(toggled == 2)
 
--- En combate el botón no hace nada.
+-- En combate también se abre: es cuando más errores salen.
 InCombatLockdown = function() return true end
-button:RunScript("OnEnter")
-assert(GameTooltip.shown)
 button:RunScript("OnClick", "LeftButton")
-assert(toggled == 2)
+assert(toggled == 3)
 LuaGuard_OnCompartmentClick()
-assert(toggled == 2)
+assert(toggled == 4)
 InCombatLockdown = function() return false end
 
 -- Sin minimapa el módulo sigue activo y no falla.

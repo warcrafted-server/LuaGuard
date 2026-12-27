@@ -1,16 +1,15 @@
 # TODO
 
-## Cuando le toque el turno (el usuario, 27-12-2026: recordárselo, traerá más arreglos)
-- [ ] «Acerca de» y «Lo que viene» (`Web.lua` común), como en los demás addons.
-- [ ] Quitar el panel de ajustes propio cuando la página del juego esté vista: hoy solo sale si el juego no deja crear la página.
+## Antes de publicar la 0.4.0
+- [ ] Verla en el juego (`docs/COMPROBACIONES.md`, apartado 0.4.0) y preguntar al usuario por los arreglos que tenía pensados para LuaGuard.
+- [ ] Capturas (`docs/CURSEFORGE.md`), láminas y guía de la web.
 
-## Antes de publicar
-- [ ] Probar en el juego todo lo de `docs/COMPROBACIONES.md` (0.1.0) y anotarlo en `docs/PUBLICACIONES.md`.
-- [ ] Primera subida a GitHub y CurseForge (`docs/CURSEFORGE.md`): secreto `CF_API_KEY` y push (el Project ID ya está en el `.toc`).
-- [ ] Capturas con errores reales, cuadro de copia y minimapa (`docs/CURSEFORGE.md` §4), mejor desde la copia pública.
-- [ ] Ejecutar `luacheck .` (no hay `luacheck` en el PC de desarrollo; lo ejecuta el CI).
+## Próximas entregas, una novedad cada una
+- [ ] 0.5.0 Ignorar un error o un addon entero, con la lista de ignorados a mano para deshacerlo.
+- [ ] 0.6.0 Errores nuevos marcados hasta que se leen; el número del minimapa cuenta solo los que faltan por leer.
+- [ ] 0.7.0 Informe más completo: la versión del addon que falla, la zona y los demás addons cargados.
+- [ ] 0.8.0 Resumen por addon: cuáles fallan más y desde cuándo.
+- [ ] Sin anunciar: decir tras qué actualización de un addon empezó a salir cada error.
 
-## Ideas
-- [ ] Ignorar un error o un addon concreto (lista de ignorados) sin tener que borrarlo cada vez.
-- [ ] Marcar errores como leídos y distinguir los nuevos en la lista.
-- [ ] Exportar a un archivo legible fuera del juego (hoy se copia desde el cuadro de copia).
+## Descartado
+- Exportar a un archivo fuera del juego: un addon no puede escribir archivos propios, y copiar el informe ya lo resuelve.

@@ -1,56 +1,49 @@
 # LuaGuard
 
-Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.
+Catches the Lua errors of your addons in **WoW Forever** and keeps them, so you can read, search and copy them whenever you want. [Versión en español](README.md)
 
-Addon exclusive to **WoW Forever**. Author: WarCrafted. [Versión en español](README.md)
+[Illustrated guide](https://campfire.techmarc.es/luaguard) · [CurseForge](https://www.curseforge.com/wow/addons/luaguard)
+
+## Requirements
+
+World of Warcraft: Forever (Interface 16001). It does not need any other addon.
 
 ## Installation
 
-Get it from CurseForge, or copy the `LuaGuard` folder from the latest [release](https://github.com/warcrafted-server/luaguard/releases) into `World of Warcraft/_classic_/Interface/AddOns/`.
+From the CurseForge app, searching for "LuaGuard". By hand: copy the `LuaGuard` folder from the latest [release](https://github.com/warcrafted-server/luaguard/releases) into `World of Warcraft\_forever_\Interface\AddOns\` and restart the game.
 
 ## Usage
 
-- Click the LuaGuard minimap icon to open and close the window. The icon shows how many errors this session has had.
-- **Send a test error**, at the bottom left while there are no errors, checks that everything works.
-- The **Errors** tab lists what was captured, newest first, split into "This session" and "Previous sessions". You can search by text and filter by addon, type (error, blocked action, warning) and session.
-- Each error shows its message, call stack, local variables (if enabled), how many times it repeated, when it first and last happened and whether it was in combat.
-- **Copy** opens a box with the full report already selected: press `Ctrl+C` and close with `Esc`. **Copy all** copies the 50 most recent of the current filter. The report is in English so it can be pasted into another addon's issue tracker.
-- **Protect** marks an error so it is never deleted automatically; **Delete** removes it; **Delete all** (asks for confirmation) keeps only protected ones; **Clean now** applies the cleanup rules.
-- The cog opens the settings.
+- **Click its minimap icon** to open and close the window. The red number on the icon is how many errors this session has had.
+- **On the left**, the errors, newest first: which addon failed, how long ago and how many times. At the top you can search by text and filter by addon, type (error, blocked action or warning) and session.
+- **On the right**, the whole error: the message, when it happened, whether it was in combat and the call stack.
+- **Copy** opens the report already selected: Ctrl+C to copy it and Esc to close. It is in English, ready to paste wherever the addon's author takes bug reports. **Copy all** takes the 50 most recent of the ones you are looking at.
+- **Protect** keeps an error from being cleaned up on its own. **Delete all** asks first and leaves the protected ones.
+- **Send a test error**, shown when there are none, checks that everything works.
 
-### Commands (optional)
-
-`/lg` (opens and closes the window), `/lg list [n]` (latest errors in chat), `/lg clean`, `/lg clear`, `/lg test` (throws a test error), `/lg settings`, `/lg version`, `/lg diag`, `/lg minimap`, `/lg reset`, `/lg help`.
+The window also opens in combat.
 
 ## Settings
 
-- **Capture**: turn capture on, blocked actions (taint), Lua warnings, save local variables, and keep or hide the game's own error popup.
-- **Notifications**: a chat line for each new error (at most 3 every 10 seconds) and a counter on the minimap button.
-- **Storage**: maximum stored errors (a hard limit that is always enforced).
-- **Cleanup**: automatic at login and whenever an error is saved, by age (days) and by size (KB). Holding Shift makes the `-`/`+` buttons step ×10. Protected entries are never deleted. Shows how much is stored and the last cleanup.
-- **General**: window scale, minimap button, language and reset positions.
+In **Esc > Options > AddOns > LuaGuard**, or with the window's "Settings" button: what is captured, notices in chat and on the minimap, how many errors are kept, automatic cleanup by age and size, scale and language. Lua warnings and local variables are off by default.
 
-## Where it is stored
+Errors are saved in `WTF/Account/<ACCOUNT>/SavedVariables/LuaGuard.lua`; the game writes it on reload or logout.
 
-In `WTF/Account/<ACCOUNT>/SavedVariables/LuaGuard.lua` (the `LuaGuardDB.errors` table). The game only writes that file on `/reload` or logout. The size LuaGuard shows is an estimate.
+As a shortcut, `/lg` opens the window and `/lg help` shows the other commands.
 
-## Limitations
+## Good to know
 
-- Only errors that happen after LuaGuard has loaded are captured: those from addons that load earlier in the same login go to the default handler.
-- If another addon replaces the error handler later without chaining the previous one, LuaGuard puts itself back in place on login and again 10 and 60 seconds later.
-- A repeated error does not create a new entry: its counter goes up. If more than 20 different ones appear per second, the rest are dropped.
+- It only sees errors that happen after it has loaded.
+- A repeated error is not written down again: its counter goes up. If more than 20 different ones appear in one second, the rest are dropped.
+- If another addon takes over the error handler, LuaGuard puts itself back at login, after 10 seconds and after a minute.
 
 ## Languages
 
-enUS, enGB, esES, esMX, deDE, frFR, itIT, ptBR, ruRU, koKR, zhCN and zhTW. Translations other than English and Spanish are AI-made and have not been reviewed by native speakers; if you spot a mistake, please open an issue.
+English, Spanish, German, French, Italian, Portuguese, Russian, Korean and Chinese (simplified and traditional). Except English and Spanish, they are machine translations not reviewed by native speakers.
 
-## Screenshots
+## More
 
-<!-- Add the screenshots from docs/img here, with the version number in the file name. -->
-
-## Changes
-
-See the [CHANGELOG](CHANGELOG.md).
+[Changes](CHANGELOG.md) · [To do](TODO.md) · [Suggestions](https://campfire.techmarc.es/ideas/luaguard)
 
 ## License
 

@@ -47,36 +47,20 @@ local function position()
     button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
 end
 
-local function help()
-    local command = SlashCmdList and SlashCmdList.LUAGUARD
-    if type(command) == "function" then
-        command("help")
-    end
-end
-
 local function click(mouseButton)
-    if inCombat() then
-        return
-    end
     if mouseButton == "RightButton" then
-        if type(NS.UI.OpenSettings) == "function" then
-            NS.UI.OpenSettings()
-        else
-            help()
-        end
-    elseif type(NS.UI.Toggle) == "function" then
-        NS.UI.Toggle()
+        NS.UI.OpenSettings()
     else
-        help()
+        NS.UI.Toggle()
     end
 end
 
 local function tooltip(owner)
-    if not GameTooltip or inCombat() then
+    if not GameTooltip then
         return
     end
     GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
-    GameTooltip:AddLine(ADDON, 1, 0.82, 0, true)
+    GameTooltip:AddLine("LuaGuard", 1, 0.82, 0, true)
     GameTooltip:AddLine(string.format(NS.L.STATUS_VERSION, NS.version or "?"), 0.8, 0.8, 0.8, true)
     local stats = NS.Errors:Stats()
     GameTooltip:AddLine(string.format(NS.L.MINIMAP_ERRORS, stats.thisSession, stats.count), 1, 0.4, 0.4, true)
@@ -152,9 +136,7 @@ local function createButton()
     button.badge:SetTextColor(1, 0.25, 0.25, 1)
     button:SetScript("OnEnter", NS.Log:Wrap("Minimap:Tooltip", tooltip))
     button:SetScript("OnLeave", function()
-        if GameTooltip and not inCombat() then
-            GameTooltip:Hide()
-        end
+        if GameTooltip then GameTooltip:Hide() end
     end)
     button:SetScript("OnClick", NS.Log:Wrap("Minimap:Click", function(_, mouseButton)
         click(mouseButton)

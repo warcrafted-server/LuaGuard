@@ -1,22 +1,22 @@
 ## Interface: 16001
 ## Title: LuaGuard
-## Notes: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-enGB: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
-## Notes-esES: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
-## Notes-esMX: Captura errores de Lua y los guarda en variables guardadas. Examínalos, búscalos y cópialos en el juego, filtra por addon y borra los antiguos a mano o automáticamente por antigüedad o tamaño. Panel de ajustes completo.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
-## Notes-deDE: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Besuche unsere Website:|r campfire.techmarc.es
-## Notes-frFR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visitez notre site :|r campfire.techmarc.es
-## Notes-itIT: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visita il nostro sito:|r campfire.techmarc.es
-## Notes-ptBR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Visite nosso site:|r campfire.techmarc.es
-## Notes-ruRU: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100Наш сайт:|r campfire.techmarc.es
-## Notes-koKR: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100웹사이트:|r campfire.techmarc.es
-## Notes-zhCN: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100访问我们的网站：|r campfire.techmarc.es
-## Notes-zhTW: Captures Lua errors and keeps them in saved variables. Browse, search and copy them in-game, filter by addon, and clean up old ones manually or automatically by age or size. Rich settings panel.|n|n|cffffd100造訪我們的網站：|r campfire.techmarc.es
+## Notes: Catches the Lua errors of your addons and keeps them, so you can read, search and copy them whenever you want.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-enGB: Catches the Lua errors of your addons and keeps them, so you can read, search and copy them whenever you want.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-esES: Captura los errores de Lua de tus addons y los guarda, para que los leas, los busques y los copies cuando quieras.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-esMX: Captura los errores de Lua de tus addons y los guarda, para que los leas, los busques y los copies cuando quieras.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-deDE: Fängt die Lua-Fehler deiner Addons ab und bewahrt sie auf, damit du sie jederzeit lesen, suchen und kopieren kannst.|n|n|cffffd100Besuche unsere Website:|r campfire.techmarc.es
+## Notes-frFR: Capture les erreurs Lua de vos addons et les conserve, pour les lire, les chercher et les copier quand vous voulez.|n|n|cffffd100Visitez notre site :|r campfire.techmarc.es
+## Notes-itIT: Cattura gli errori Lua dei tuoi addon e li conserva, per leggerli, cercarli e copiarli quando vuoi.|n|n|cffffd100Visita il nostro sito:|r campfire.techmarc.es
+## Notes-ptBR: Captura os erros de Lua dos seus addons e os guarda, para ler, procurar e copiar quando quiser.|n|n|cffffd100Visite nosso site:|r campfire.techmarc.es
+## Notes-ruRU: Перехватывает ошибки Lua ваших аддонов и сохраняет их, чтобы их можно было читать, искать и копировать в любое время.|n|n|cffffd100Наш сайт:|r campfire.techmarc.es
+## Notes-koKR: 애드온의 Lua 오류를 잡아 저장해 두어 언제든지 읽고, 검색하고, 복사할 수 있습니다.|n|n|cffffd100웹사이트:|r campfire.techmarc.es
+## Notes-zhCN: 捕获插件的 Lua 错误并保存下来，方便你随时查看、搜索和复制。|n|n|cffffd100访问我们的网站：|r campfire.techmarc.es
+## Notes-zhTW: 捕捉插件的 Lua 錯誤並保存下來，方便你隨時查看、搜尋和複製。|n|n|cffffd100造訪我們的網站：|r campfire.techmarc.es
 ## Category: Campfire Addons
 ## Author: WarCrafted
-## Version: 0.3.1
+## Version: 0.4.0
 ## X-Curse-Project-ID: 1847532
-## X-Website: https://github.com/warcrafted-server/luaguard
+## X-Website: https://campfire.techmarc.es
 ## SavedVariables: LuaGuardDB
 ## SavedVariablesPerCharacter: LuaGuardCharDB
 ## AddonCompartmentFunc: LuaGuard_OnCompartmentClick
@@ -41,12 +41,9 @@ Core/State.lua
 Core/Diag.lua
 Core/Errors.lua
 Core/Init.lua
-UI/Theme.lua
 UI/Widgets.lua
-UI/Main.lua
-UI/ListDetail.lua
 UI/CopyBox.lua
-UI/ErrorsTab.lua
-UI/AboutTab.lua
-UI/SettingsPanel.lua
+UI/Main.lua
+UI/Web.lua
 UI/MinimapButton.lua
+UI/Options.lua

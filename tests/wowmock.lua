@@ -14,7 +14,6 @@ end
 mock.prints = {}
 function print(message) mock.prints[#mock.prints + 1] = tostring(message) end
 function CreateFrame(frameType, name, parent, template)
-    if template and mock.frameTemplatesUnavailable then error("unknown template: " .. template) end
     local frame = { events = {}, scripts = {}, parent = parent, name = name, type = frameType, template = template, shown = true }
     function frame:SetScript(name, fn) self.script = fn end
     function frame:RegisterEvent(name) self.events[name] = true end
@@ -95,6 +94,13 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetPoint(...) self.point = { ... } end
     function frame:ClearAllPoints() self.point = nil end
     function frame:SetBlendMode(value) self.blend = value end
+    function frame:SetShown(value) if value then self:Show() else self:Hide() end end
+    function frame:SetToplevel() end
+    function frame:SetNonSpaceWrap(value) self.nonSpaceWrap = value end
+    function frame:GetStringHeight() return self.text and self.text ~= "" and 14 or 0 end
+    function frame:UpdateScrollChildRect() end
+    function frame:SetupMenu(fn) self.menu = fn end
+    function frame:OverrideText(value) self.text = value end
     function frame:Show() local changed = not self.shown; self.shown = true; if changed then self:RunScript("OnShow") end end
     function frame:Hide() local changed = self.shown; self.shown = false; if changed then self:RunScript("OnHide") end end
     function frame:GetWidth() return self.width or 150 end
@@ -117,6 +123,8 @@ function CreateFrame(frameType, name, parent, template)
         frame.TitleContainer = CreateFrame("Frame", nil, frame)
         frame.CloseButton.level, frame.TitleContainer.level = 510, 510
         frame.Inset = CreateFrame("Frame", nil, frame)
+    elseif template == "SearchBoxTemplate" then
+        frame.Instructions = CreateFrame("FontString", nil, frame)
     end
     mock.frames[#mock.frames + 1] = frame
     if name then _G[name] = frame end
@@ -162,6 +170,35 @@ DEFAULT_CHAT_FRAME = { messages = {} }
 function DEFAULT_CHAT_FRAME:AddMessage(message) self.messages[#self.messages + 1] = message end
 function ChatEdit_GetActiveWindow() return nil end
 SlashCmdList = {}
+ScrollUtil = { InitScrollFrameWithScrollBar = function(scroll, bar) assert(scroll and bar) end }
+-- Abre el desplegable y devuelve sus opciones por texto: pulsar una es llamarla.
+function mock.menu(button)
+    local options = {}
+    button.menu(button, { CreateRadio = function(_, text, chosen, pick) options[text] = pick; options.chosen = chosen() and text or options.chosen end })
+    return options
+end
+-- Opciones del juego: `mock.options` guarda cada fila por su variable y cada botón por su texto.
+mock.options = { rows = {}, buttons = {} }
+MinimalSliderWithSteppersMixin = { Label = { Right = 1 } }
+function CreateSettingsListSectionHeaderInitializer(name) assert(type(name) == "string") return {} end
+function CreateSettingsButtonInitializer(name, text, click) assert(name and text and click) mock.options.buttons[text] = click return {} end
+local function settingsRow(_, setting)
+    mock.options.rows[setting.variable] = setting
+    return { SetParentInitializer = function(_, parent, enabled) assert(parent) setting.enabled = enabled end }
+end
+Settings = {
+    RegisterVerticalLayoutCategory = function(name) return { GetID = function() return name end }, { AddInitializer = function() end } end,
+    RegisterProxySetting = function(_, variable, kind, name, default, get, set)
+        assert(type(get()) == kind and type(default) == kind and type(name) == "string", variable)
+        return { variable = variable, get = get, set = set }
+    end,
+    CreateCheckbox = settingsRow, CreateSlider = settingsRow,
+    CreateSliderOptions = function(low) return { SetLabelFormatter = function(_, _, text) assert(type(text(low)) == "string") end } end,
+    CreateDropdown = function(category, setting, options) assert(#options() > 5) return settingsRow(category, setting) end,
+    CreateControlTextContainer = function() local data = {} return { Add = function(_, v, t) assert(t) data[#data + 1] = v end, GetData = function() return data end } end,
+    RegisterAddOnCategory = function() mock.options.registered = true end,
+    OpenToCategory = function(id) mock.options.opened = id end,
+}
 function time() return 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end

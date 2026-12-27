@@ -482,12 +482,3 @@ S:Define({ key = "clean.maxKB", type = "number", min = 100, max = 8000, step = 1
     apply = function() if E.loaded then E:Enforce() end end })
 S:Define({ key = "clean.now", type = "button", section = "clean", label = "BTN_CLEAN", tip = "TIP_CLEAN_NOW", order = 6,
     onClick = function() NS.Say(string.format(NS.L.CMD_CLEANED, E:CleanNow())) end })
-S:Define({ key = "clean.all", type = "button", section = "clean", label = "BTN_DELETE_ALL", confirm = true, order = 7,
-    onClick = function() local removed, kept = E:Clear(); NS.Say(string.format(NS.L.CMD_CLEARED, removed, kept)) end })
-S:Define({ key = "clean.info", type = "info", section = "clean", order = 8,
-    info = function()
-        local stats = E:Stats()
-        local last = LuaGuardDB and LuaGuardDB.lastClean
-        local tail = last and string.format(NS.L.SET_LASTCLEAN, last.removed, E.Stamp(last.t)) or NS.L.SET_NEVER
-        return string.format(NS.L.SET_INFO, stats.count, string.format("%.1f", stats.bytes / 1024)) .. "\n" .. tail
-    end })

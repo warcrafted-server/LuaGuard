@@ -1,35 +1,35 @@
 -- La página en las opciones del juego: están todos los ajustes y se llega con el botón del minimapa oculto.
 local mock = dofile("tests/wowmock.lua")
 mock.setupMinimap()
-local rows, opened, registered = {}, nil, false
-local function row(kind) return function(_, setting) setting.kind = kind; rows[setting.variable] = setting end end
-MinimalSliderWithSteppersMixin = { Label = { Right = 1 } }
-CreateSettingsListSectionHeaderInitializer = function(name) assert(type(name) == "string") return {} end
-CreateSettingsButtonInitializer = function(name, text, click) assert(name and text) rows.button = rows.button or click return {} end
-Settings = {
-    RegisterVerticalLayoutCategory = function(name) return { GetID = function() return name end }, { AddInitializer = function() end } end,
-    RegisterProxySetting = function(_, variable, kind, name, default, get, set)
-        assert(type(get()) == kind and type(default) == kind and type(name) == "string", variable)
-        return { variable = variable, get = get, set = set }
-    end,
-    CreateCheckbox = row("toggle"), CreateSlider = row("number"),
-    CreateSliderOptions = function(low) return { SetLabelFormatter = function(_, _, text) assert(type(text(low)) == "string") end } end,
-    CreateDropdown = function(_, setting, options) rows[setting.variable] = setting; assert(#options() > 5) end,
-    CreateControlTextContainer = function() local data = {} return { Add = function(_, v, t) assert(t) data[#data + 1] = v end, GetData = function() return data end } end,
-    RegisterAddOnCategory = function() registered = true end, OpenToCategory = function(id) opened = id end,
-}
 LuaGuardDB = { settings = { general = { minimap = false } } }
 local NS = mock.loadAddon("LuaGuard")
 mock.event("ADDON_LOADED", "LuaGuard")
 mock.event("PLAYER_LOGIN")
-assert(registered)
+assert(mock.options.registered)
+local rows, buttons = mock.options.rows, mock.options.buttons
 for key, definition in pairs(NS.Settings.definitions) do
-    assert(definition.hidden or definition.default == nil or rows["LuaGuard_" .. key], key)
+    assert(definition.hidden or definition.type == "button" or rows["LuaGuard_" .. key], key)
 end
-rows.button()
-assert(NS.UI.Main:IsShown())
-NS.UI.OpenSettings()
-assert(opened == "LuaGuard" and not NS.UI.SettingsPanel.frame)
+
+-- Lo que depende de otra opción se apaga con ella.
+local days = rows["LuaGuard_clean.days"]
+assert(days.enabled() == true)
+rows["LuaGuard_clean.byAge"].set(false)
+assert(days.enabled() == false)
+
+-- Los botones: la guía, la ventana (que cierra las opciones para no quedar detrás) y recolocar.
+local closed = false
+SettingsPanel = { IsShown = function() return true end, Close = function() closed = true end }
+buttons.Open()
+assert(closed and NS.UI.Main:IsShown())
+assert(buttons["What's coming"] and buttons["Clean now"] and buttons["Reset positions"])
+for _, lines in pairs(NS.Coming) do
+    assert(#lines > 0 and #lines <= 5)
+    for _, line in ipairs(lines) do
+        local _, words = line:gsub("%S+", "")
+        assert(words >= 2 and words <= 4, line)
+    end
+end
 
 -- Oculto y sin Uniframe: la opción lo devuelve al minimapa.
 local minimap = rows["LuaGuard_general.minimap"]

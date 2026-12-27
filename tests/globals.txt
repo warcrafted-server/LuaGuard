@@ -7,3 +7,4 @@ MinimalSliderWithSteppersMixin
 CreateSettingsButtonInitializer
 CreateSettingsListSectionHeaderInitializer
 Uniframe
+SettingsPanel

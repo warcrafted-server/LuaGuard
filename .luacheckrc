@@ -19,8 +19,7 @@ read_globals = {
     "C_Timer", "C_AddOns", "GetAddOnMetadata", "IsAddOnLoaded", "InCombatLockdown", "GetCursorPosition",
     "GetLocale", "GetBuildInfo", "GetTime", "time", "debugstack", "issecretvalue",
     "UnitName", "UnitLevel", "UnitClass", "LOCALIZED_CLASS_NAMES_MALE",
-    "PanelTemplates_SetTab", "PanelTemplates_SetNumTabs", "PanelTemplates_TabResize",
-    "ButtonFrameTemplate_HideButtonBar", "ScrollUtil",
-    "seterrorhandler", "geterrorhandler", "debuglocals", "date", "IsShiftKeyDown",
+    "ScrollUtil", "SettingsPanel", "IsControlKeyDown", "IsMetaKeyDown",
+    "seterrorhandler", "geterrorhandler", "debuglocals", "date",
     "Uniframe", "Settings", "MinimalSliderWithSteppersMixin", "CreateSettingsButtonInitializer", "CreateSettingsListSectionHeaderInitializer",
 }

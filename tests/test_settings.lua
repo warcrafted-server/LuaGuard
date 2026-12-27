@@ -20,7 +20,7 @@ local listed = NS.Settings:List()
 local expected = {
     "capture.enabled", "capture.blocked", "capture.warnings", "capture.locals", "capture.passthrough",
     "notify.chat", "notify.badge", "store.maxEntries",
-    "clean.enabled", "clean.byAge", "clean.days", "clean.bySize", "clean.maxKB", "clean.now", "clean.all", "clean.info",
+    "clean.enabled", "clean.byAge", "clean.days", "clean.bySize", "clean.maxKB", "clean.now",
     "general.debug", "general.minimap", "general.scale", "general.language", "test.amount", "test.choice",
 }
 assert(#listed == #expected, #listed)
