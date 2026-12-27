@@ -14,6 +14,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - The window also opens in combat, which is when most errors happen.
 
 #### Changed
+- The error count on the minimap icon is now a red dot with the number inside, so you notice it.
 - New window with the look of the game: real drop-down menus for addon, type and session, a cleaner list and the whole error on the right.
 - All the settings are in the game options (Options > AddOns). LuaGuard's own settings panel and the list of commands are gone.
 
@@ -28,6 +29,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - La ventana se abre también en combate, que es cuando más errores salen.
 
 #### Cambiado
+- El aviso del icono del minimapa es ahora un punto rojo con el número dentro, para que se vea.
 - Ventana nueva con el aspecto del juego: desplegables de verdad para el addon, el tipo y la sesión, una lista más limpia y el error entero a la derecha.
 - Todos los ajustes están en las opciones del juego (Opciones > AddOns). Desaparecen el panel de ajustes propio y la lista de comandos.
 

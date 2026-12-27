@@ -69,16 +69,15 @@ local function tooltip(owner)
     GameTooltip:Show()
 end
 
--- Número de errores de esta sesión en la esquina del botón; se oculta si no hay ninguno.
+-- Punto rojo con los errores de esta sesión en la esquina del botón; se oculta si no hay ninguno.
+-- Solo cabe una cifra: a partir de 9 pone «9+» y el número exacto está en el recuadro de ayuda.
 local function updateBadge()
     if not button or not button.badge then return end
     local count = NS.Errors:Stats().thisSession
-    if count > 0 and NS.Settings:Get("notify.badge") then
-        button.badge:SetText(count > 99 and "99+" or tostring(count))
-        button.badge:Show()
-    else
-        button.badge:Hide()
-    end
+    local shown = count > 0 and NS.Settings:Get("notify.badge") == true
+    button.badge:SetText(count > 9 and "9+" or tostring(count))
+    button.badge:SetShown(shown)
+    button.badgeDot:SetShown(shown)
 end
 
 local function drag(self)
@@ -131,9 +130,15 @@ local function createButton()
     highlight:SetBlendMode("ADD")
     highlight:SetSize(31, 31)
     highlight:SetPoint("TOPLEFT", button, "TOPLEFT", 0, 0)
-    button.badge = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    button.badge:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", -2, 4)
-    button.badge:SetTextColor(1, 0.25, 0.25, 1)
+    button.badgeDot = button:CreateTexture(nil, "OVERLAY")
+    button.badgeDot:SetDrawLayer("OVERLAY", 2)
+    button.badgeDot:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\Badge")
+    button.badgeDot:SetSize(17, 17)
+    button.badgeDot:SetPoint("CENTER", button, "BOTTOMRIGHT", -5, 7)
+    button.badge = button:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
+    button.badge:SetDrawLayer("OVERLAY", 3)
+    button.badge:SetPoint("CENTER", button.badgeDot, "CENTER", 0, 0)
+    button.badge:SetTextColor(1, 1, 1, 1)
     button:SetScript("OnEnter", NS.Log:Wrap("Minimap:Tooltip", tooltip))
     button:SetScript("OnLeave", function()
         if GameTooltip then GameTooltip:Hide() end

@@ -189,7 +189,7 @@ assert(main.copyAll.enabled == false and main.clear.enabled == false)
 
 local minimapButton
 for _, frame in ipairs(ui.frames) do if frame.parent == Minimap and frame.badge then minimapButton = frame end end
-assert(minimapButton and not minimapButton.badge.shown)
+assert(minimapButton and not minimapButton.badge.shown and not minimapButton.badgeDot.shown)
 
 UE.handler("Interface\\AddOns\\Foo\\One.lua:1: first |cffff0000red")
 UE.handler("Interface\\AddOns\\Foo\\One.lua:1: first |cffff0000red")
@@ -211,11 +211,11 @@ assert(row.title.text == "Foo" and row.count.text == "x2" and row.time.text == "
 assert(row.message.text == "One.lua:1: first ||cffff0000red")
 assert(row.icon.texture == "Interface\\Icons\\INV_Misc_QuestionMark")
 assert(main.count.text == "Errors: 2 this session, 2 stored" and main.copyAll.enabled and main.clear.enabled)
-assert(minimapButton.badge.shown and minimapButton.badge.text == "2")
+assert(minimapButton.badge.shown and minimapButton.badgeDot.shown and minimapButton.badge.text == "2")
 GameTooltip.lines = {}
 minimapButton:RunScript("OnEnter")
 assert(GameTooltip.lines[3] == "Errors: 2 this session, 2 stored")
-assert(UNS.Settings:Set("notify.badge", false) and not minimapButton.badge.shown)
+assert(UNS.Settings:Set("notify.badge", false) and not minimapButton.badge.shown and not minimapButton.badgeDot.shown)
 assert(UNS.Settings:Set("notify.badge", true) and minimapButton.badge.shown)
 
 -- Al desplazarse solo se dibuja lo que se ve.

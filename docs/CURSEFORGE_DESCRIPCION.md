@@ -12,7 +12,7 @@
 
 ## How to use it
 1. Install it and log in: it is already watching.
-2. A red number on its minimap icon means something failed. Click the icon.
+2. A red dot on its minimap icon means something failed. Click the icon.
 3. Pick the error and press Copy.
 
 **Good to know:** it also catches the actions the game blocks because of an addon. Lua warnings and local variables can be turned on in Esc → Options → AddOns → LuaGuard.
@@ -37,7 +37,7 @@ It does not need any other addon. In 10 languages.
 
 ### Cómo se usa
 1. Instálalo y entra: ya está vigilando.
-2. Un número rojo en su icono del minimapa quiere decir que algo ha fallado. Haz clic en el icono.
+2. Un punto rojo en su icono del minimapa quiere decir que algo ha fallado. Haz clic en el icono.
 3. Elige el error y pulsa Copiar.
 
 **Conviene saber:** también captura las acciones que el juego bloquea por culpa de un addon. Los avisos de Lua y las variables locales se encienden en Esc → Opciones → AddOns → LuaGuard.
