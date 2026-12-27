@@ -14,7 +14,7 @@
 ## Notes-zhTW: 捕捉插件的 Lua 錯誤並保存下來，方便你隨時查看、搜尋和複製。|n|n|cffffd100造訪我們的網站：|r campfire.techmarc.es
 ## Category: Campfire Addons
 ## Author: WarCrafted
-## Version: 0.4.0
+## Version: 0.4.1
 ## X-Curse-Project-ID: 1847532
 ## X-Website: https://campfire.techmarc.es
 ## SavedVariables: LuaGuardDB

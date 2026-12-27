@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.4.1] - 2026-12-27
+
+### English
+
+#### Fixed
+- The game's Lua warnings show their text again instead of "nil".
+
+### Español
+
+#### Corregido
+- Los avisos de Lua del juego vuelven a mostrar su texto en lugar de «nil».
+
 ## [0.4.0] - 2026-12-27
 
 ### English

@@ -363,9 +363,10 @@ local function onBlocked(event, addon, func)
     E:Record("blocked", message, capturedStack(), nil, addon and text(addon) or nil)
 end
 
+-- El cliente manda solo el texto; los más viejos ponían antes el tipo de aviso.
 local function onWarning(_, warnType, warning)
     if not NS.Settings:Get("capture.enabled") then return end
-    local message = text(warning)
+    local message = text(warning == nil and warnType or warning)
     if E:Bump("warning", message) then return end
     E:Record("warning", message, capturedStack(), nil, nil)
 end
