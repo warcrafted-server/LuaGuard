@@ -29,4 +29,4 @@
 
 ## Capturas
 
-Las hace el usuario con la copia pública, y solo pueden verse addons propios, sin nombres ni chat. Se guardan como `docs/img/luaguard-X.Y.Z-<tema>.png`. Pendientes para la 0.4.0: `errores`, `copiar`, `minimapa` y `opciones`.
+Las hace el usuario con la copia pública, y solo pueden verse addons propios, sin nombres ni chat. Se guardan como `docs/img/luaguard-X.Y.Z-<tema>.png`. Las de la 0.4.0 son `errores`, `copiar`, `minimapa` y `opciones`, con tres addons de ejemplo que fallan a propósito.
