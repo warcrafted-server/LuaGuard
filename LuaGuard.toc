@@ -39,6 +39,7 @@ Core/Settings.lua
 Core/Modules.lua
 Core/State.lua
 Core/Diag.lua
+Core/Updates.lua
 Core/Errors.lua
 Core/Init.lua
 UI/Widgets.lua

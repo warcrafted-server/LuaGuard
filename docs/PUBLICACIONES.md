@@ -16,4 +16,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.4.0 | tag `v0.4.0` | Ventana nueva con el aspecto del juego, ajustes solo en las opciones, «Acerca de» y «Lo que viene» | sí | 2026-12-27 |
 | 0.4.1 | pendiente | Los avisos de Lua muestran su texto en lugar de «nil» | no | no (irá con la 0.5.0) |
 
-La 0.4.0 se publica con todo lo que hay desde la 0.1.4. Después, una novedad por entrega y separadas unos días: 0.5.0 ignorar errores, 0.6.0 errores nuevos marcados, 0.7.0 informe más completo, 0.8.0 resumen por addon (detalle en `TODO.md`).
+La 0.4.0 se publica con todo lo que hay desde la 0.1.4. Después, una novedad por entrega y separadas unos días: 0.5.0 ignorar errores (con el aviso de versión nueva, hecho el 28-12-2026), 0.6.0 errores nuevos marcados, 0.7.0 informe más completo, 0.8.0 resumen por addon (detalle en `TODO.md`).

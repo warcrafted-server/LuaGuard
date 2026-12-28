@@ -15,6 +15,7 @@ globals = {
 }
 -- Globales del cliente que el addon solo lee. Añade aquí las que use tu código.
 read_globals = {
+    "C_ChatInfo", "Enum", "GetNumGroupMembers", "IsInGroup", "IsInGuild", "IsInInstance", "IsInRaid", -- Updates.lua
     "CreateFrame", "UIParent", "GameTooltip", "Minimap", "UISpecialFrames", "DEFAULT_CHAT_FRAME",
     "C_Timer", "C_AddOns", "GetAddOnMetadata", "IsAddOnLoaded", "InCombatLockdown", "GetCursorPosition",
     "GetLocale", "GetBuildInfo", "GetTime", "time", "debugstack", "issecretvalue",

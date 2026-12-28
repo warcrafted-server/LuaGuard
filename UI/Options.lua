@@ -6,6 +6,11 @@ NS.Coming = {
     en = { "Ignore known errors", "New errors highlighted", "More complete reports", "Summary by addon" },
 }
 
+if NS.Updates then
+    NS.Settings:Define({ key = "general.updates", type = "toggle", default = true, section = "general", order = 3.5, text = NS.Updates.Option,
+        read = NS.Updates.IsEnabled, write = NS.Updates.SetEnabled })
+end
+
 local category
 
 local function read(definition)
@@ -25,8 +30,9 @@ end
 
 local function addRow(definition, parents)
     local L = NS.L
-    local tip = definition.tip and L[definition.tip]
-    local setting = Settings.RegisterProxySetting(category, "LuaGuard_" .. definition.key, type(definition.default), L[definition.label], definition.default,
+    local label, tip = L[definition.label], definition.tip and L[definition.tip]
+    if definition.text then label, tip = definition.text() end
+    local setting = Settings.RegisterProxySetting(category, "LuaGuard_" .. definition.key, type(definition.default), label, definition.default,
         function() return read(definition) end, function(value) write(definition, value) end)
     local row
     if definition.type == "toggle" then
