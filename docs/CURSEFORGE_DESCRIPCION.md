@@ -19,6 +19,8 @@
 
 It does not need any other addon. In 10 languages.
 
+**More Campfire Addons:** [Trailwise](https://campfire.techmarc.es/trailwise) · [FishForever](https://campfire.techmarc.es/fishforever) · [VeinAndBloom](https://campfire.techmarc.es/veinandbloom) · [ProfessionWise](https://campfire.techmarc.es/professionwise) · [AllRounder](https://campfire.techmarc.es/allrounder) · [PocketBank](https://campfire.techmarc.es/pocketbank) · [WeHeal](https://campfire.techmarc.es/weheal) · [Best Icon](https://campfire.techmarc.es/besticon). Missing something? [Suggest it](https://campfire.techmarc.es/ideas/luaguard).
+
 **[Illustrated guide](https://campfire.techmarc.es/luaguard)** · Free for non-commercial use ([WNCL-1.0](https://github.com/warcrafted-server/LuaGuard/blob/master/LICENSE)). Not affiliated with Blizzard Entertainment.
 
 ---
@@ -43,5 +45,7 @@ It does not need any other addon. In 10 languages.
 **Conviene saber:** también captura las acciones que el juego bloquea por culpa de un addon. Los avisos de Lua y las variables locales se encienden en Esc → Opciones → AddOns → LuaGuard.
 
 No necesita ningún otro addon. En 10 idiomas.
+
+**Más addons de Campfire:** [Trailwise](https://campfire.techmarc.es/es/trailwise) · [FishForever](https://campfire.techmarc.es/es/fishforever) · [VeinAndBloom](https://campfire.techmarc.es/es/veinandbloom) · [ProfessionWise](https://campfire.techmarc.es/es/professionwise) · [AllRounder](https://campfire.techmarc.es/es/allrounder) · [PocketBank](https://campfire.techmarc.es/es/pocketbank) · [WeHeal](https://campfire.techmarc.es/es/weheal) · [Best Icon](https://campfire.techmarc.es/es/besticon). ¿Echas algo en falta? [Sugiérelo](https://campfire.techmarc.es/es/ideas/luaguard).
 
 **[Guía con imágenes](https://campfire.techmarc.es/luaguard)** · Gratis para uso no comercial ([WNCL-1.0](https://github.com/warcrafted-server/LuaGuard/blob/master/LICENSE)). Sin relación con Blizzard Entertainment.
