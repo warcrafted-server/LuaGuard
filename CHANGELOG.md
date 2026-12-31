@@ -10,11 +10,13 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 #### Fixed
 - The game's Lua warnings show their text again instead of "nil".
+- Target markers set by macros and other addons (/tm) are no longer blocked because of this one.
 
 ### Español
 
 #### Corregido
 - Los avisos de Lua del juego vuelven a mostrar su texto en lugar de «nil».
+- Las marcas de objetivo de macros y de otros addons (/tm) ya no se bloquean por culpa de este.
 
 ## [0.4.0] - 2026-12-27
 

@@ -66,7 +66,6 @@ local function command(input)
     else help() end
 end
 SLASH_LUAGUARD1, SLASH_LUAGUARD2 = NS.Slashes[1], NS.Slashes[2]
-SlashCmdList = SlashCmdList or {}
 SlashCmdList.LUAGUARD = NS.Log:Wrap("Commands", command)
 
 LuaGuard_OnCompartmentClick = function()
