@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.5.0] - 2027-01-02
+
+### English
+
+#### Added
+- LuaGuard tells you when there is a newer version: if somebody in your guild or group has one, a dot shows on the minimap button and the tooltip says which. Only the version number travels, between players, and you can turn it off in the options.
+
+### Español
+
+#### Añadido
+- LuaGuard avisa de que hay una versión nueva: si alguien de tu hermandad o de tu grupo la lleva, sale un punto en el botón del minimapa y se dice cuál al pasar el ratón. Solo viaja el número de versión, entre jugadores, y se apaga en las opciones.
+
 ## [0.4.1] - 2026-12-27
 
 ### English
